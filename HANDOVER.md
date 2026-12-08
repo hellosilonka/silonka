@@ -110,3 +110,5 @@ Add or edit a product from Products. The editor groups details, pricing/delivery
 ## November product catalogue
 
 See [PRODUCT_IMPORT.md](PRODUCT_IMPORT.md) for the nine imported products, 30 options, sample USD prices, image optimization and repeatable import commands. All imported prices remain samples; packed weights are estimates. Review both in the admin product editor before launch. Five product photos are temporary generated references.
+
+On 20 November, repaired the live catalogue images by publishing all 31 optimized WebPs to Cloudinary and replacing local image paths in the nine imported database products. CDN mappings are in `backend/data/product-image-urls.json`; `npm run publish:product-images --prefix backend -- --apply` can safely resume publishing. All non-image database fields were verified unchanged. The live frontend was still serving an earlier application build, so the USD display correction and sample/reference labels require deploying the current application code.

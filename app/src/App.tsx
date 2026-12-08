@@ -28,6 +28,7 @@ const AdminDashboard = lazy(() => import('@/pages/AdminDashboard'));
 const AdminLogin = lazy(() => import('@/pages/AdminLogin'));
 const BulkOrderPage = lazy(() => import('@/pages/BulkOrderPage'));
 const RefundPolicyPage = lazy(() => import('@/pages/RefundPolicyPage'));
+const ShippingPolicyPage = lazy(() => import('@/pages/ShippingPolicyPage'));
 const PrivacyPolicyPage = lazy(() => import('@/pages/PrivacyPolicyPage'));
 const TermsAndConditionsPage = lazy(() => import('@/pages/TermsAndConditionsPage'));
 const BlogPage = lazy(() => import('@/pages/BlogPage'));
@@ -165,6 +166,7 @@ function AppContent() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/signup" element={<SignupPage />} />
         <Route path="/refund-policy" element={<RefundPolicyPage />} />
+        <Route path="/shipping-policy" element={<ShippingPolicyPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
         <Route path="/terms-and-conditions" element={<TermsAndConditionsPage />} />
         <Route path="/blog" element={<BlogPage />} />

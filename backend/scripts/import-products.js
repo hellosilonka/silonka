@@ -10,20 +10,31 @@ dotenv.config({ path: fileURLToPath(new URL('../.env', import.meta.url)) });
 const apply = process.argv.includes('--apply');
 const catalog = JSON.parse(await fs.readFile(new URL('../data/product-import.json', import.meta.url), 'utf8'));
 try {
+  let publishedImages = {};
+  try {
+    publishedImages = JSON.parse(await fs.readFile(new URL('../data/product-image-urls.json', import.meta.url), 'utf8'));
+  } catch (error) { if (error.code !== 'ENOENT') throw error; }
   if (catalog.currency !== 'USD') throw new Error('The catalogue import must use USD.');
   const ids = new Set();
   const prepared = [];
   for (const item of catalog.products) {
     if (ids.has(item.id)) throw new Error(`Duplicate product id: ${item.id}`);
     ids.add(item.id);
-    const validated = productInput(item);
     if (item.images.length > 6) throw new Error(`Too many gallery images: ${item.name}`);
     for (const image of [item.image, ...item.images, ...item.variations.map(v => v.image)].filter(Boolean)) {
       productImage(image);
       if (!/^\/products\/[a-z0-9-]+\.webp$/.test(image)) throw new Error(`Unexpected import image: ${image}`);
       await fs.access(new URL(`../../app/public${image}`, import.meta.url));
     }
-    const product = new Product({ ...item, ...validated });
+    // Keep the source manifest portable; use published CDN assets when available.
+    const resolveImage = image => {
+      const published = publishedImages[image]?.url;
+      if (!published) return image;
+      if (!published.startsWith('https://res.cloudinary.com/')) throw new Error('Unexpected published image host.');
+      return productImage(published);
+    };
+    const resolved = { ...item, image: resolveImage(item.image), images: item.images.map(resolveImage), variations: item.variations.map(option => ({ ...option, image: resolveImage(option.image) })) };
+    const product = new Product({ ...resolved, ...productInput(resolved) });
     await product.validate();
     prepared.push(product);
   }

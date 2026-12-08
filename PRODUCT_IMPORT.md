@@ -27,6 +27,7 @@ All 26 supplied pet-product images were optimized, plus five generated reference
 - Size charts: at most 1600 px, WebP quality 88 for readable text.
 - Five temporary reference originals and exact generation prompts: `products/reference/`. Created with the built-in imagegen tool.
 - Source-to-image mapping and individual sizes: `backend/data/product-images.json`.
+- Published Cloudinary URLs and source hashes: `backend/data/product-image-urls.json`. The live database uses these HTTPS URLs for covers, galleries and option images.
 - Product pages show the selected variant photo; size charts remain in the gallery. One additional CinnaTug Small image is optimized on disk but omitted from the gallery to keep the six-image admin limit.
 
 ## Pricing and delivery
@@ -41,8 +42,18 @@ USD is the catalogue and checkout currency. Storefront USD prices are unchanged 
 npm run images:products --prefix app
 npm run import:products --prefix backend
 npm run import:products --prefix backend -- --apply
+npm run publish:product-images --prefix backend
+npm run publish:product-images --prefix backend -- --apply
 ```
 
-The import defaults to validation only. `--apply` inserts products that do not already exist, retaining existing products by stable ID or exact name. Rerunning does not overwrite final prices, reviews, availability or option IDs. Product data is in `backend/data/product-import.json`.
+The import defaults to validation only. `--apply` inserts products that do not already exist, retaining existing products by stable ID or exact name. Rerunning does not overwrite final prices, reviews, availability or option IDs. Product data is in `backend/data/product-import.json`. When a published image mapping exists, imports use its CDN URLs; the source manifest retains local paths for previews and optimization.
 
-No website deployment, payment, email or shipment was performed. The updated code and image assets must be deployed together for a hosted storefront.
+The image publisher also defaults to validation only. With `--apply`, it uploads optimized WebP files to the configured Cloudinary account, verifies that each URL returns an image, then replaces matching local image paths in the nine imported database products. It uses content-based IDs without overwriting existing CDN assets, saves a product backup in the ignored `.tools/` folder, and verifies that every non-image field is preserved. Concurrent product edits cause the affected update to stop. Rerunning can resume an interrupted upload.
+
+## Live image repair — 20 November 2026
+
+The live site returned its HTML application page for `/products/*.webp`, causing broken images. Published all 31 optimized images to Cloudinary and updated the nine products' cover, gallery and option URLs. Database verification confirmed that prices, option IDs and all other non-image fields were preserved.
+
+Live verification passed for all 30 distinct image URLs used by the products, all nine shop-card images in Edge, and the CinnaChew product-page cover. One additional optimized CinnaTug image remains available on the CDN outside the six-image gallery limit.
+
+No application deployment, payment, email or shipment was performed. The live frontend still needs the latest application build to apply the USD display correction and sample/reference labels; publishing the images does not deploy application code.

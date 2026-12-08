@@ -1,5 +1,6 @@
 import { sendContactMessage, errorMessage } from '@/lib/api';
 import { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Mail, Phone, MapPin, Send, Instagram, Check } from 'lucide-react';
@@ -55,7 +56,7 @@ export default function ContactPage() {
     if (sending) return;
     setSending(true); setSubmitError('');
     try { await sendContactMessage(formData); setIsSubmitted(true); setFormData({ name: '', email: '', subject: '', message: '' }); }
-    catch (error) { setSubmitError(errorMessage(error, 'Message could not be sent. Please email hello@silonka.com.')); }
+    catch (error) { setSubmitError(errorMessage(error, 'Message could not be sent. Please email hello@silonka.co.')); }
     finally { setSending(false); }
   };
 
@@ -69,8 +70,8 @@ export default function ContactPage() {
   return (
     <div className="min-h-screen bg-charcoal pt-20">
       <SEOHead
-        title="Contact Silonka — Buy Ceylon Cinnamon Wholesale & Retail | USA, UK, Europe"
-        description="Have questions about Ceylon Cinnamon, shipping to USA/UK/Europe, or wholesale orders? Get in touch with Silonka — Sri Lanka's premium Ceylon Cinnamon supplier. We respond within 24 hours."
+        title="Contact Silonka — Buy Ceylon Cinnamon Wholesale & Retail | Ships Worldwide"
+        description="Have questions about Ceylon Cinnamon, worldwide shipping, or wholesale orders? Get in touch with Silonka — Sri Lanka's premium Ceylon Cinnamon supplier. We respond within 24 hours."
         keywords="buy Ceylon cinnamon wholesale, cinnamon supplier USA, spice supplier UK Europe, contact Ceylon cinnamon, bulk cinnamon order, Silonka wholesale"
         canonicalPath="/contact"
         jsonLd={[
@@ -79,8 +80,8 @@ export default function ContactPage() {
             { name: 'Contact', url: '/contact' },
           ]),
           faqSchema([
-            { question: 'How long does shipping take?', answer: 'Europe: 3-5 business days. Rest of world: 7-10 business days.' },
-            { question: 'What is your return policy?', answer: 'If you\'re not satisfied, contact us within 30 days for a full refund.' },
+            { question: 'How long does shipping take?', answer: 'Orders are dispatched within 1–2 business days, and DHL Express delivery takes 2–5 business days, so most orders arrive within 3–7 business days. Please see our Shipping Policy for full details.' },
+            { question: 'What is your return policy?', answer: 'Unopened items in their original sealed packaging may be returned within 30 days from the date of delivery. Please see our Refund Policy for full details.' },
             { question: 'Are your spices organic?', answer: 'Yes, all our partner farms are certified organic.' },
             { question: 'Do you offer wholesale?', answer: 'Absolutely. Contact us for wholesale pricing and bulk orders.' },
           ]),
@@ -126,7 +127,7 @@ export default function ContactPage() {
 
               <div className="space-y-4 sm:space-y-6">
                 {[
-                  { icon: Mail, label: 'Email', value: 'hello@silonka.com' },
+                  { icon: Mail, label: 'Email', value: 'hello@silonka.co' },
                   { icon: Phone, label: 'Phone', value: '+94 76 695 1393' },
                   { icon: MapPin, label: 'Office', value: '193/4 Main Street, Mattegoda, Sri Lanka' },
                 ].map((item, index) => (
@@ -286,11 +287,11 @@ export default function ContactPage() {
             {[
               {
                 q: 'How long does shipping take?',
-                a: 'Europe: 3-5 business days. Rest of world: 7-10 business days.',
+                a: <>Orders are dispatched within 1–2 business days, and DHL Express delivery takes 2–5 business days, so most orders arrive within 3–7 business days. Please see our <Link to="/shipping-policy" className="text-gold underline hover:text-gold/80">Shipping Policy</Link> for full details.</>,
               },
               {
                 q: 'What is your return policy?',
-                a: "If you're not satisfied, contact us within 30 days for a full refund.",
+                a: <>Unopened items in their original sealed packaging may be returned within 30 days from the date of delivery. Please see our <Link to="/refund-policy" className="text-gold underline hover:text-gold/80">Refund Policy</Link> for full details.</>,
               },
               {
                 q: 'Are your spices organic?',

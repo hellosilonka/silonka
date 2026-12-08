@@ -19,6 +19,7 @@ const footerLinks = {
     { label: 'Contact Us', href: '/contact' },
     { label: 'Track My Order', href: '/track' },
     { label: 'My Profile', href: '/profile' },
+    { label: 'Shipping', href: '/shipping-policy' },
     { label: 'Returns', href: '/refund-policy' },
   ],
 };
@@ -84,11 +85,11 @@ export default function Footer() {
 
             {/* Email */}
             <a
-              href="mailto:hello@silonka.com"
+              href="mailto:hello@silonka.co"
               className="flex items-center gap-2 text-ivory-muted hover:text-gold transition-colors mb-5"
             >
               <Mail className="w-4 h-4 shrink-0" />
-              <span className="text-sm">hello@silonka.com</span>
+              <span className="text-sm">hello@silonka.co</span>
             </a>
 
             {/* Locations — 2 pills */}
@@ -184,6 +185,7 @@ export default function Footer() {
           <div className="flex flex-col items-center gap-4">
             <p className="text-ivory-muted/50 text-xs">© 2026 Silonka. All rights reserved.</p>
             <div className="flex items-center gap-5">
+              <Link to="/shipping-policy" className="text-ivory-muted/60 hover:text-gold transition-colors text-xs">Shipping</Link>
               <Link to="/privacy-policy" className="text-ivory-muted/60 hover:text-gold transition-colors text-xs">Privacy</Link>
               <Link to="/terms-and-conditions" className="text-ivory-muted/60 hover:text-gold transition-colors text-xs">Terms</Link>
               <Link to="/refund-policy" className="text-ivory-muted/60 hover:text-gold transition-colors text-xs">Refunds</Link>
@@ -213,11 +215,11 @@ export default function Footer() {
               {/* Contact Info */}
               <address className="flex flex-col space-y-3 not-italic">
                 <a
-                  href="mailto:hello@silonka.com"
+                  href="mailto:hello@silonka.co"
                   className="flex items-center gap-3 text-ivory-muted hover:text-gold transition-colors"
                 >
                   <Mail className="w-4 h-4 shrink-0" />
-                  <span className="text-sm">hello@silonka.com</span>
+                  <span className="text-sm">hello@silonka.co</span>
                 </a>
 
                 {/* Corporate Office */}
@@ -319,6 +321,7 @@ export default function Footer() {
             <div className="flex items-center justify-between">
               <p className="text-ivory-muted/60 text-sm">© 2026 Silonka. All rights reserved.</p>
               <div className="flex items-center gap-6">
+                <Link to="/shipping-policy" className="text-ivory-muted hover:text-gold transition-colors text-sm">Shipping</Link>
                 <Link to="/privacy-policy" className="text-ivory-muted hover:text-gold transition-colors text-sm">Privacy</Link>
                 <Link to="/terms-and-conditions" className="text-ivory-muted hover:text-gold transition-colors text-sm">Terms</Link>
                 <Link to="/refund-policy" className="text-ivory-muted hover:text-gold transition-colors text-sm">Refunds</Link>

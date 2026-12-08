@@ -40,7 +40,7 @@ const sections = [
     title: '4. Shipping and Delivery',
     items: [
       'All orders are processed and dispatched within 24 to 48 hours on business days.',
-      'Estimated delivery times vary based on your location, shipping method selected, and factors beyond our control (e.g., customs, courier delays).',
+      'Estimated delivery times vary based on your location and factors beyond our control (e.g., customs, courier delays).',
       'Risk of loss and title for products pass to you upon delivery to the designated shipping address.',
       'Our shipping charges include direct delivery via DHL from Sri Lanka to your doorstep, and any applicable duties or taxes in the destination country are to be paid by the customer.',
       'We shall not be liable for any delays or failures in delivery resulting from events beyond our reasonable control (Force Majeure), including but not limited to natural disasters, severe weather conditions, strikes, or global pandemics.',
@@ -52,7 +52,7 @@ const sections = [
     items: [
       'Our Refund Policy governs the process and conditions for returning products and seeking refunds.',
       'Please refer to our Refund Policy page for detailed information.',
-      'Returns of opened perishable spice products are generally not accepted unless the item is damaged or defective upon arrival.',
+      'Returns of opened or used products are not accepted unless the item is damaged or defective upon arrival.',
     ],
   },
   {
@@ -86,7 +86,7 @@ const sections = [
     icon: Mail,
     title: '9. Contact Us',
     items: [
-      'If you have any questions or concerns about these Terms and Conditions, please contact us at hello@silonka.com or call +94 76 695 1393.',
+      'If you have any questions or concerns about these Terms and Conditions, please contact us at hello@silonka.co or call +94 76 695 1393.',
       'Silonka operates from 193/4 Main Street, Mattegoda, Sri Lanka. These Terms shall be governed by the laws of Sri Lanka.',
     ],
   },
@@ -130,7 +130,7 @@ export default function TermsAndConditionsPage() {
               transactions.
             </p>
             <p className="text-ivory-muted/50 text-sm mt-4 font-mono">
-              Last updated: April 27, 2026
+              Last updated: December 8, 2026
             </p>
           </div>
         </div>

@@ -84,7 +84,7 @@ export const ORGANIZATION_SCHEMA = {
   name: 'Silonka',
   url: SITE_URL,
   logo: `${SITE_URL}/favicon.png`,
-  description: 'Buy authentic Ceylon Cinnamon and premium spices from Sri Lanka. Ships to USA, UK and Europe.',
+  description: 'Buy authentic Ceylon Cinnamon and premium spices from Sri Lanka. Ships worldwide.',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '193/4 Main Street',
@@ -98,11 +98,7 @@ export const ORGANIZATION_SCHEMA = {
     contactType: 'customer service',
     availableLanguage: ['English'],
   },
-  areaServed: [
-    { '@type': 'Country', name: 'United States' },
-    { '@type': 'Country', name: 'United Kingdom' },
-    { '@type': 'Continent', name: 'Europe' },
-  ],
+  areaServed: 'Worldwide',
   sameAs: [
     'https://www.instagram.com/_silonka_/',
     'https://www.facebook.com/share/188EST6DJL/?mibextid=wwXIfr',
@@ -115,7 +111,7 @@ export const WEBSITE_SCHEMA = {
   '@type': 'WebSite',
   name: 'Silonka',
   url: SITE_URL,
-  description: 'Buy Ceylon Cinnamon and premium spices from Sri Lanka. Ships to USA, UK and Europe.',
+  description: 'Buy Ceylon Cinnamon and premium spices from Sri Lanka. Ships worldwide.',
   publisher: {
     '@type': 'Organization',
     name: 'Silonka',

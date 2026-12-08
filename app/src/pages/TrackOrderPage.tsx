@@ -284,7 +284,7 @@ function TrackingDetails() {
                             <Truck className="w-16 h-16 text-ivory-muted/10 mx-auto mb-4" />
                             <p className="text-ivory-muted/40 text-sm">Enter your AWB number above to track your shipment</p>
                             <p className="text-ivory-muted/30 text-xs mt-2 font-mono">
-                                Find your AWB number in your order confirmation email or in My Profile → Order
+                                Find your AWB number in your dispatch confirmation email or in My Profile → Orders
                             </p>
                         </div>
                     )}

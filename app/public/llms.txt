@@ -1,10 +1,10 @@
 # Silonka
 
-> Buy authentic Ceylon Cinnamon (Cinnamomum verum) and premium spices from Sri Lanka. Ships to USA, UK & Europe.
+> Buy authentic Ceylon Cinnamon (Cinnamomum verum) and premium spices from Sri Lanka. Ships worldwide.
 
 For the full content index, see: https://www.silonka.co/llms-full.txt
 
-Silonka is a premium direct-to-consumer spice brand specialising in single-origin Ceylon cinnamon, Ceylon black pepper, cloves, and cardamom sourced directly from smallholder farms in Sri Lanka. All products are hand-harvested, sun-dried, and processed in small batches. Silonka ships to the United States, United Kingdom, and Europe.
+Silonka is a premium direct-to-consumer spice brand specialising in single-origin Ceylon cinnamon, Ceylon black pepper, cloves, and cardamom sourced directly from smallholder farms in Sri Lanka. All products are hand-harvested, sun-dried, and processed in small batches. Silonka ships worldwide with DHL Express.
 
 ## Shop
 
@@ -33,5 +33,6 @@ Silonka is a premium direct-to-consumer spice brand specialising in single-origi
 ## Legal
 
 - [Privacy Policy](https://www.silonka.co/privacy-policy): How Silonka handles personal data
+- [Shipping Policy](https://www.silonka.co/shipping-policy): Worldwide DHL Express shipping, dispatch and delivery times
 - [Refund Policy](https://www.silonka.co/refund-policy): Returns and refund terms
 - [Terms and Conditions](https://www.silonka.co/terms-and-conditions): Terms of service
