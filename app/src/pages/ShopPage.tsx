@@ -104,8 +104,8 @@ export default function ShopPage() {
   return (
     <div className="min-h-screen bg-charcoal pt-20">
       <SEOHead
-        title="Buy Ceylon Cinnamon & Spices — Ships to USA, UK & Europe | Silonka"
-        description="Shop authentic Ceylon Cinnamon sticks, Ceylon Black Pepper, Cloves, and curated spice gift sets. Single-origin, hand-harvested from Sri Lanka. Ships to USA, UK & Europe."
+        title="Buy Ceylon Cinnamon & Spices — Ships Worldwide | Silonka"
+        description="Shop authentic Ceylon Cinnamon sticks, Ceylon Black Pepper, Cloves, and curated spice gift sets. Single-origin, hand-harvested from Sri Lanka. Ships Worldwide."
         keywords="buy Ceylon cinnamon, Ceylon cinnamon sticks USA, true cinnamon UK, Ceylon black pepper Europe, organic spices shop, Ceylon spice gift sets, buy Cinnamomum verum, Silonka shop"
         canonicalPath="/shop"
         ogImage="/collection_set.webp"

@@ -145,8 +145,8 @@ export default function HomePage() {
   return (
     <div className="relative">
       <SEOHead
-        title="Silonka — Buy Ceylon Cinnamon | True Cinnamon (Cinnamomum verum) | Ships to USA, UK & Europe"
-        description="Buy authentic Ceylon Cinnamon (Cinnamomum verum) — the world's only true cinnamon. Single-origin, hand-harvested from Sri Lanka's hill country. Low coumarin. Ships to USA, UK & Europe."
+        title="Silonka — Buy Ceylon Cinnamon | True Cinnamon (Cinnamomum verum) | Ships Worldwide"
+        description="Buy authentic Ceylon Cinnamon (Cinnamomum verum) — the world's only true cinnamon. Single-origin, hand-harvested from Sri Lanka's hill country. Low coumarin. Ships Worldwide."
         keywords="buy Ceylon cinnamon, Ceylon cinnamon USA, true cinnamon UK, Ceylon cinnamon Europe, Cinnamomum verum, organic Ceylon cinnamon, Ceylon cinnamon sticks, Ceylon black pepper, low coumarin cinnamon, premium spices Sri Lanka, Silonka"
         canonicalPath="/"
         ogImage="/hero_spice_field.webp"

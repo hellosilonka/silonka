@@ -213,6 +213,9 @@ async function getMetaForPath(urlPath) {
         const id = productMatch[1];
         const product = await Product.findById(id).lean();
         if (product) {
+            const variations = Array.isArray(product.variations) ? product.variations : [];
+            const defaultVariation = variations.find(v => v.inStock !== false) || variations[0];
+            const displayPrice = Number((defaultVariation?.price ?? product.price).toFixed(2));
             const schema = {
                 '@context': 'https://schema.org',
                 '@type': 'Product',
@@ -224,7 +227,7 @@ async function getMetaForPath(urlPath) {
                 category: product.category,
                 offers: {
                     '@type': 'Offer',
-                    price: product.price,
+                    price: displayPrice,
                     priceCurrency: 'USD',
                     availability: product.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
                 },
@@ -241,11 +244,11 @@ async function getMetaForPath(urlPath) {
             }
 
             return {
-                title: `${product.name} — Buy Premium ${product.category} | Ships to USA, UK & Europe | Silonka`,
-                description: `${product.description} Single-origin ${product.category} from Sri Lanka. Ships to USA, UK & Europe. Shop at Silonka.`,
+                title: `${product.name} — Buy Premium ${product.category} | Ships Worldwide | Silonka`,
+                description: `${product.description} Single-origin ${product.category} from Sri Lanka. Ships Worldwide. Shop at Silonka.`,
                 image: product.image?.startsWith('http') ? product.image : `${SITE_URL}${product.image}`,
                 h1: product.name,
-                bodyText: `${product.description} Single-origin ${product.category} from Sri Lanka, hand-harvested and processed in small batches. Ships to USA, UK & Europe. Shop premium Ceylon spices at Silonka.`,
+                bodyText: `${product.description} Single-origin ${product.category} from Sri Lanka, hand-harvested and processed in small batches. Ships Worldwide. Shop premium Ceylon spices at Silonka.`,
                 jsonLd: schema,
             };
         }
@@ -254,16 +257,16 @@ async function getMetaForPath(urlPath) {
     // ─── Static page meta map ────────────────────────
     const staticPages = {
         '/': {
-            title: 'Silonka — Buy Ceylon Cinnamon | True Cinnamon from Sri Lanka | Ships to USA, UK & Europe',
-            description: 'Buy authentic Ceylon Cinnamon (Cinnamomum verum) — the world\'s only true cinnamon. Single-origin, hand-harvested from Sri Lanka. Ships to USA, UK & Europe. Low coumarin, premium quality.',
+            title: 'Silonka — Buy Ceylon Cinnamon | True Cinnamon from Sri Lanka | Ships Worldwide',
+            description: 'Buy authentic Ceylon Cinnamon (Cinnamomum verum) — the world\'s only true cinnamon. Single-origin, hand-harvested from Sri Lanka. Ships Worldwide. Low coumarin, premium quality.',
             h1: 'Silonka — Buy Ceylon Cinnamon',
-            bodyText: 'Buy authentic Ceylon Cinnamon (Cinnamomum verum) — the world\'s only true cinnamon. Single-origin, hand-harvested from Sri Lanka\'s hill country. Low coumarin, premium quality. Ships to USA, UK & Europe. Each spice is hand-selected from smallholder farms and processed in small batches to preserve its essential oils.',
+            bodyText: 'Buy authentic Ceylon Cinnamon (Cinnamomum verum) — the world\'s only true cinnamon. Single-origin, hand-harvested from Sri Lanka\'s hill country. Low coumarin, premium quality. Ships Worldwide. Each spice is hand-selected from smallholder farms and processed in small batches to preserve its essential oils.',
         },
         '/shop': {
-            title: 'Buy Ceylon Cinnamon & Spices — Ships to USA, UK & Europe | Silonka',
-            description: 'Shop authentic Ceylon Cinnamon sticks, Ceylon Black Pepper, Cloves, and curated spice gift sets. Single-origin, hand-harvested from Sri Lanka. Ships to USA, UK & Europe.',
+            title: 'Buy Ceylon Cinnamon & Spices — Ships Worldwide | Silonka',
+            description: 'Shop authentic Ceylon Cinnamon sticks, Ceylon Black Pepper, Cloves, and curated spice gift sets. Single-origin, hand-harvested from Sri Lanka. Ships Worldwide.',
             h1: 'Buy Ceylon Cinnamon & Spices',
-            bodyText: 'Shop authentic Ceylon Cinnamon sticks, Ceylon Black Pepper, Cloves, and curated spice gift sets. Single-origin, hand-harvested from Sri Lanka. Ships to USA, UK & Europe. Each spice is harvested at peak potency and sealed for maximum freshness.',
+            bodyText: 'Shop authentic Ceylon Cinnamon sticks, Ceylon Black Pepper, Cloves, and curated spice gift sets. Single-origin, hand-harvested from Sri Lanka. Ships Worldwide. Each spice is harvested at peak potency and sealed for maximum freshness.',
         },
         '/blog': {
             title: 'Ceylon Cinnamon Blog — Health Benefits, Recipes & Spice Guides | Silonka',
@@ -285,10 +288,10 @@ async function getMetaForPath(urlPath) {
             bodyText: 'Learn the 4-step craft behind authentic Ceylon Cinnamon: hand-harvested at peak ripeness, sun-dried naturally, hand-sorted for quality, and nitrogen-sealed for freshness. From Sri Lanka to your kitchen. We time harvest to the monsoon season when essential oils are at their peak. Each spice is hand-picked at perfect ripeness.',
         },
         '/contact': {
-            title: 'Contact Silonka — Buy Ceylon Cinnamon Wholesale & Retail | USA, UK, Europe',
-            description: 'Have questions about Ceylon Cinnamon, shipping to USA/UK/Europe, or wholesale orders? Get in touch with Silonka — Sri Lanka\'s premium Ceylon Cinnamon supplier. We respond within 24 hours.',
+            title: 'Contact Silonka — Buy Ceylon Cinnamon Wholesale & Retail | Ships Worldwide',
+            description: 'Have questions about Ceylon Cinnamon, worldwide shipping, or wholesale orders? Get in touch with Silonka — Sri Lanka\'s premium Ceylon Cinnamon supplier. We respond within 24 hours.',
             h1: 'Contact Silonka',
-            bodyText: 'Have questions about Ceylon Cinnamon, shipping to USA, UK or Europe, or wholesale orders? Get in touch with Silonka — Sri Lanka\'s premium Ceylon Cinnamon supplier. We respond within 24 hours. Email: hello@silonka.com. Phone: +94 76 695 1393. Office: 193/4 Main Street, Mattegoda, Sri Lanka.',
+            bodyText: 'Have questions about Ceylon Cinnamon, worldwide shipping, or wholesale orders? Get in touch with Silonka — Sri Lanka\'s premium Ceylon Cinnamon supplier. We respond within 24 hours. Email: hello@silonka.co. Phone: +94 76 695 1393. Office: 193/4 Main Street, Mattegoda, Sri Lanka.',
         },
         '/bulk-order': {
             title: 'Wholesale & Bulk Spice Orders — Silonka',
@@ -300,7 +303,13 @@ async function getMetaForPath(urlPath) {
             title: 'Refund Policy — Silonka',
             description: "Silonka's refund and return policy for Ceylon spice purchases. Learn about returns, exchanges, damaged items, and refund processing times.",
             h1: 'Refund Policy',
-            bodyText: "Thank you for shopping at Silonka. We value your satisfaction and strive to provide you with the finest Ceylon spices. We accept returns within 14 days from the date of purchase. Once we receive your return and inspect the item, we will notify you of the status of your refund within 3 business days. If your return is approved, we will initiate a refund to your original method of payment within 7 business days.",
+            bodyText: "Thank you for shopping at Silonka. We value your satisfaction and strive to provide you with the finest Ceylon spices. We accept returns within 30 days from the date of delivery. Once we receive your return and inspect the item, we will notify you of the status of your refund within 3 business days. If your return is approved, we will initiate a refund to your original method of payment within 7 business days.",
+        },
+        '/shipping-policy': {
+            title: 'Shipping Policy — Silonka',
+            description: 'Silonka ships worldwide with DHL Express. Orders are dispatched within 1–2 business days and typically arrive within 3–7 business days. Learn about shipping costs, duties, tracking and lost parcels.',
+            h1: 'Shipping Policy',
+            bodyText: 'Thank you for shopping at Silonka. Every order is carefully packed by our team in Sri Lanka and shipped directly to your door with DHL Express, which delivers to more than 220 countries and territories. All orders are processed and dispatched within 24 to 48 hours on business days, and DHL Express transit takes 2–5 business days, so delivery typically takes 3–7 business days. Shipping costs are calculated at checkout using live DHL Express rates. Import duties, taxes and customs fees are the responsibility of the customer. Your DHL Air Waybill (AWB) tracking number is emailed once your order has been dispatched.',
         },
         '/privacy-policy': {
             title: 'Privacy Policy — Silonka',
