@@ -45,7 +45,7 @@ async function fillNew(page: Page) {
 test('overview loads only its own data and sections stay cached until refreshed', async ({ page }) => {
   const calls = await setup(page);
   await page.goto('/admin');
-  await expect(page.getByText('USD 6428.50', { exact: true })).toBeVisible();
+  await expect(page.getByText('USD 6,428.50', { exact: true })).toBeVisible();
   expect(calls).not.toContain('GET /api/products'); expect(calls).not.toContain('GET /api/auth/users'); expect(calls).not.toContain('GET /api/blogs');
   await page.screenshot({ path: 'test-results/admin-overview-desktop.png', fullPage: true });
   await page.getByRole('navigation', { name: 'Admin navigation' }).getByRole('button', { name: 'Products', exact: true }).click();
@@ -90,12 +90,12 @@ test('deleting a bulk enquiry invalidates cached overview totals', async ({ page
     return route.fulfill({ json: { orders: deleted ? [] : [{ _id: '999999999999999999999999', companyName: 'Test Tea House', contactName: 'Sam', email: 'sam@example.test', phone: '', status: 'pending', createdAt: '2026-11-17', products: [] }], page: 1, pages: 1 } });
   });
   await page.goto('/admin');
-  await expect(page.getByText('USD 6428.50', { exact: true })).toBeVisible();
+  await expect(page.getByText('USD 6,428.50', { exact: true })).toBeVisible();
   await page.getByRole('navigation', { name: 'Admin navigation' }).getByRole('button', { name: /Bulk enquiries/ }).click();
   await page.getByRole('checkbox', { name: 'Select enquiry from Test Tea House' }).check();
-  page.once('dialog', dialog => dialog.accept());
-  await page.getByRole('button', { name: 'Delete 1 Selected' }).click();
-  await expect(page.getByText('No bulk inquiries yet.', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Delete 1 selected' }).click();
+  await page.getByRole('alertdialog', { name: 'Delete 1 enquiry?' }).getByRole('button', { name: 'Delete', exact: true }).click();
+  await expect(page.getByText('No bulk enquiries yet', { exact: true })).toBeVisible();
   expect(deleted).toBe(true);
   await page.getByRole('button', { name: 'Overview', exact: true }).click();
   await expect.poll(() => calls.filter(call => call === 'GET /api/orders/summary').length).toBe(2);

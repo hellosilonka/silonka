@@ -140,11 +140,11 @@ test('admin shows full summary totals and paid-only shipping actions', async ({ 
   for (const path of ['/bulk-orders*', '/auth/users*']) await page.route(`**/api${path}`, route => route.fulfill({ json: { users: [], bulkOrders: [], page: 1, pages: 1 } }));
   await page.route(/\/api\/orders\?/, route => route.fulfill({ json: { orders: [true, false].map((isPaid, index) => ({ _id: index ? '666666666666666666666666' : orderId, user, isPaid, paymentStatus: isPaid ? 'paid' : 'pending', isDelivered: false, currency: 'USD', totalPrice: 22.25, createdAt: '2026-11-17', shippingWeightKg: 1.2, shippingAddress: { fullName: user.name, address: '1 Main Street', city: 'London', country: 'United Kingdom', postalCode: 'SW1A 1AA' }, orderItems: [{ name: product.name, qty: 1, price: 10.25 }], dhl: {} })), page: 1, pages: 1 } }));
   await page.goto('/admin');
-  await expect(page.getByText('USD 1234.50', { exact: true })).toBeVisible();
-  await page.getByRole('button', { name: /^Orders\b/ }).click();
+  await expect(page.getByText('USD 1,234.50', { exact: true })).toBeVisible();
+  await page.getByRole('navigation', { name: 'Admin navigation' }).getByRole('button', { name: /^Orders\b/ }).click();
   await expect(page.getByRole('button', { name: 'Create DHL shipment' })).toHaveCount(1);
-  await expect(page.getByRole('button', { name: 'Mark Delivered' })).toHaveCount(1);
-  await page.getByText('Order details', { exact: true }).first().click();
+  await expect(page.getByRole('button', { name: 'Mark delivered' })).toHaveCount(1);
+  await page.getByRole('button', { name: 'Details', exact: true }).first().click();
   await expect(page.getByText(/1 Main Street, London/).first()).toBeVisible();
 });
 

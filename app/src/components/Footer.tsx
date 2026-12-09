@@ -18,7 +18,6 @@ const footerLinks = {
   support: [
     { label: 'Contact Us', href: '/contact' },
     { label: 'Track My Order', href: '/track' },
-    { label: 'My Profile', href: '/profile' },
     { label: 'Shipping', href: '/shipping-policy' },
     { label: 'Returns', href: '/refund-policy' },
   ],
