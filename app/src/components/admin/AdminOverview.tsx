@@ -1,22 +1,68 @@
-import { ArrowRight, ArrowUpRight, CircleDollarSign, ClipboardList, Package, Plus, ShoppingBag, Truck } from 'lucide-react';
+import { ArrowRight, Check, ShoppingBag } from 'lucide-react';
 import type { AdminOrder } from '@/lib/types';
+import { EmptyState, StatusPill } from './ui';
+import { formatDate, formatMoney, paymentState, shortId } from './format';
 
 export type DashboardSummary = { totalOrders: number; pendingOrders: number; revenue: number; products: number; inStock: number; bulkOrders: number; pendingBulk: number; awaitingFulfillment?: number };
-type Props = { summary: DashboardSummary; orders: AdminOrder[]; onNavigate: (tab: 'products' | 'orders' | 'bulkorders') => void; onAddProduct: () => void };
-export default function AdminOverview({ summary, orders, onNavigate, onAddProduct }: Props) {
-  const cards = [
-    { title: 'Total revenue', value: `USD ${summary.revenue.toFixed(2)}`, note: 'From verified, paid USD orders', icon: CircleDollarSign, color: 'mint' },
-    { title: 'Orders', value: summary.totalOrders, note: `${summary.pendingOrders} awaiting payment`, icon: ShoppingBag, color: 'sand' },
-    { title: 'Products', value: summary.products, note: `${summary.inStock} available in your shop`, icon: Package, color: 'blue' },
-    { title: 'Bulk enquiries', value: summary.bulkOrders, note: `${summary.pendingBulk} waiting for review`, icon: ClipboardList, color: 'lilac' },
-  ];
+type Props = { summary: DashboardSummary; orders: AdminOrder[]; onNavigate: (tab: 'products' | 'orders' | 'bulkorders') => void };
+
+export default function AdminOverview({ summary, orders, onNavigate }: Props) {
+  const toFulfil = summary.awaitingFulfillment ?? 0;
+  const outOfStock = Math.max(0, summary.products - summary.inStock);
   const availability = summary.products ? Math.round(summary.inStock / summary.products * 100) : 0;
-  return <div className="overview-layout"><div className="overview-metrics">{cards.map(card => <article className="metric-card" key={card.title}><div className="metric-top"><span>{card.title}</span><span className={`metric-icon ${card.color}`}><card.icon size={19} /></span></div><strong>{card.value}</strong><p>{card.note}</p></article>)}</div>
-    <div className="overview-columns"><section className="admin-panel recent-orders"><div className="panel-heading"><div><h2>Recent orders</h2><p>The latest activity in your store</p></div><button className="admin-text-button" onClick={() => onNavigate('orders')}>View all <ArrowUpRight size={16} /></button></div>
-      {orders.length ? <div className="overflow-x-auto"><table className="overview-table"><thead><tr><th>Customer / order</th><th>Date</th><th>Status</th><th>Total</th></tr></thead><tbody>{orders.slice(0, 5).map(order => <tr key={order._id}><td><div className="order-customer"><span>{(order.user?.name || order.shippingAddress?.fullName || 'C').slice(0, 1).toUpperCase()}</span><div><strong>{order.user?.name || order.shippingAddress?.fullName || 'Customer'}</strong><small>#{order._id.slice(-8).toUpperCase()}</small></div></div></td><td>{new Date(order.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</td><td><span className={`admin-status ${order.isPaid ? 'positive' : order.paymentStatus === 'chargedback' ? 'negative' : 'warning'}`}>{order.isPaid ? 'Paid' : order.paymentStatus || 'Pending'}</span></td><td><strong>{order.currency || 'Currency not recorded'} {order.totalPrice.toFixed(2)}</strong></td></tr>)}</tbody></table></div> : <div className="admin-empty compact"><ShoppingBag size={28} /><h3>No orders yet</h3><p>New customer orders will appear here.</p></div>}
-      <div className="panel-footnote">All-time totals · Orders appear after checkout begins.</div>
-    </section><div className="overview-side"><section className="admin-panel attention-panel"><div className="panel-heading"><div><h2>Needs your attention</h2><p>A few things to keep your store moving</p></div></div><button onClick={() => onNavigate('orders')}><span className="attention-icon"><Truck size={19} /></span><div><strong>Ready to fulfill</strong><p>Paid, undelivered orders</p></div><b>{summary.awaitingFulfillment ?? 0}</b><ArrowRight size={16} /></button><button onClick={() => onNavigate('bulkorders')}><span className="attention-icon"><ClipboardList size={19} /></span><div><strong>Bulk enquiries</strong><p>Waiting for your review</p></div><b>{summary.pendingBulk}</b><ArrowRight size={16} /></button><button onClick={() => onNavigate('products')}><span className="attention-icon"><Package size={19} /></span><div><strong>Out of stock</strong><p>Review product availability</p></div><b>{Math.max(0, summary.products - summary.inStock)}</b><ArrowRight size={16} /></button></section>
-      <section className="catalog-health"><div><Package size={20} /><span>Catalogue at a glance</span></div><p><strong>{availability}%</strong> of products available</p><div className="availability-track" role="meter" aria-label="Products available" aria-valuenow={availability} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${availability}%` }} /></div><small>{summary.inStock} in stock · {summary.products} total products</small></section></div></div>
-    <section className="overview-banner"><div className="banner-mark"><Package size={30} /></div><div><h2>Something new for your customers?</h2><p>Add a product, refine your collection, and keep your shop fresh.</p></div><button className="admin-button primary" onClick={onAddProduct}><Plus size={17} /> Add product</button></section>
+  const stats = [
+    { label: 'Revenue', value: formatMoney(summary.revenue, 'USD'), hint: 'Paid orders, all time' },
+    { label: 'Orders', value: summary.totalOrders.toLocaleString('en-US'), hint: `${summary.pendingOrders} awaiting payment` },
+    { label: 'To fulfil', value: toFulfil.toLocaleString('en-US'), hint: 'Paid, not yet delivered' },
+    { label: 'Bulk enquiries', value: summary.pendingBulk.toLocaleString('en-US'), hint: `To review · ${summary.bulkOrders} in total` },
+  ];
+  const attention = [
+    { label: 'Orders to fulfil', count: toFulfil, tab: 'orders' as const },
+    { label: 'Bulk enquiries to review', count: summary.pendingBulk, tab: 'bulkorders' as const },
+    { label: 'Products out of stock', count: outOfStock, tab: 'products' as const },
+  ];
+
+  return <div className="adm-overview">
+    <section className="adm-stats" aria-label="Key figures">
+      {stats.map(stat => <article key={stat.label} className="adm-stat"><p>{stat.label}</p><strong>{stat.value}</strong><span>{stat.hint}</span></article>)}
+    </section>
+
+    <div className="adm-overview-grid">
+      <section className="admin-panel">
+        <header className="admin-panel-header"><h2>Recent orders</h2><button className="admin-text-button" onClick={() => onNavigate('orders')}>View all orders <ArrowRight size={14} /></button></header>
+        {orders.length ? <div className="admin-table-wrap"><table className="admin-table">
+          <thead><tr><th>Order</th><th>Customer</th><th>Payment</th><th className="num">Total</th></tr></thead>
+          <tbody>{orders.slice(0, 5).map(order => {
+            const payment = paymentState(order);
+            return <tr key={order._id}>
+              <td><span className="admin-cell-primary mono">{shortId(order._id)}</span><span className="admin-cell-secondary">{formatDate(order.createdAt)}</span></td>
+              <td><span className="admin-cell-primary">{order.user?.name || order.shippingAddress?.fullName || 'Guest'}</span><span className="admin-cell-secondary">{order.shippingAddress?.country || order.user?.email || ''}</span></td>
+              <td><StatusPill tone={payment.tone}>{payment.label}</StatusPill></td>
+              <td className="num"><span className="admin-cell-primary">{order.currency ? formatMoney(order.totalPrice, order.currency) : <span title="Currency not recorded">{formatMoney(order.totalPrice)}</span>}</span></td>
+            </tr>;
+          })}</tbody>
+        </table></div> : <EmptyState icon={ShoppingBag} title="No orders yet" text="Orders appear here as soon as a customer starts checkout." />}
+      </section>
+
+      <div className="adm-overview-side">
+        <section className="admin-panel">
+          <header className="admin-panel-header"><h2>Needs attention</h2></header>
+          <ul className="adm-attention">
+            {attention.map(item => <li key={item.label}><button onClick={() => onNavigate(item.tab)}>
+              <span>{item.label}</span>
+              {item.count > 0 ? <span className="adm-attention-count">{item.count}</span> : <span className="adm-attention-clear"><Check size={14} /> None</span>}
+              <ArrowRight size={15} aria-hidden="true" />
+            </button></li>)}
+          </ul>
+        </section>
+        <section className="admin-panel adm-stock">
+          <header className="admin-panel-header"><h2>Stock</h2><button className="admin-text-button" onClick={() => onNavigate('products')}>Manage <ArrowRight size={14} /></button></header>
+          <div className="adm-stock-body">
+            <p><strong>{summary.inStock}</strong> of {summary.products} products in stock</p>
+            <div className="adm-meter" role="meter" aria-label="Products in stock" aria-valuenow={availability} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${availability}%` }} /></div>
+          </div>
+        </section>
+      </div>
+    </div>
   </div>;
 }
