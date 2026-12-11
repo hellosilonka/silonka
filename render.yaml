@@ -36,7 +36,7 @@ services:
       - key: PAYHERE_MERCHANT_SECRET
         sync: false
       - key: PAYHERE_MODE
-        value: sandbox
+        sync: false
       - key: FX_EUR_TO_USD
         sync: false
       - key: FX_LKR_TO_USD
@@ -50,7 +50,7 @@ services:
       - key: CLOUDINARY_API_SECRET
         sync: false
       - key: DHL_MODE
-        value: sandbox
+        sync: false
       - key: DHL_USERNAME
         sync: false
       - key: DHL_PASSWORD
