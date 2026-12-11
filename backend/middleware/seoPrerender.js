@@ -257,7 +257,7 @@ async function getMetaForPath(urlPath) {
     // ─── Static page meta map ────────────────────────
     const staticPages = {
         '/': {
-            title: 'Silonka — Buy Ceylon Cinnamon | True Cinnamon from Sri Lanka | Ships Worldwide',
+            title: 'Silonka | THE MASTERPIECE OF CEYLON CINNAMON',
             description: 'Buy authentic Ceylon Cinnamon (Cinnamomum verum) — the world\'s only true cinnamon. Single-origin, hand-harvested from Sri Lanka. Ships Worldwide. Low coumarin, premium quality.',
             h1: 'Silonka — Buy Ceylon Cinnamon',
             bodyText: 'Buy authentic Ceylon Cinnamon (Cinnamomum verum) — the world\'s only true cinnamon. Single-origin, hand-harvested from Sri Lanka\'s hill country. Low coumarin, premium quality. Ships Worldwide. Each spice is hand-selected from smallholder farms and processed in small batches to preserve its essential oils.',

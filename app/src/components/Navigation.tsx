@@ -61,12 +61,6 @@ export default function Navigation() {
 
   const isActive = (path: string) => location.pathname === path;
 
-  const getInitials = (name?: string, email?: string) => {
-    if (name) return name.split(' ').map((n) => n[0]).join('').toUpperCase().slice(0, 2);
-    if (email) return email[0].toUpperCase();
-    return 'U';
-  };
-
   return (
     <>
       <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-gold focus:text-charcoal focus:p-3">Skip to main content</a>
@@ -117,17 +111,15 @@ export default function Navigation() {
                 <div className="relative hidden sm:block" ref={profileRef}>
                   <button
                     onClick={() => setIsProfileOpen(!isProfileOpen)}
-                    className="flex items-center gap-2 group"
-                    aria-label="User profile"
+                    className="flex items-center gap-1 p-1.5 text-ivory-muted hover:text-ivory transition-colors duration-200 group"
+                    aria-label="My account"
+                    aria-expanded={isProfileOpen}
                     id="profile-menu-btn"
                   >
-                    {user.picture ? (
-                      <img src={user.picture} alt={user.name || 'User'} className="w-9 h-9 rounded-full border-2 border-gold/40 object-cover group-hover:border-gold transition-colors" />
-                    ) : (
-                      <div className="w-9 h-9 rounded-full bg-gold/20 border-2 border-gold/40 group-hover:border-gold flex items-center justify-center transition-colors">
-                        <span className="font-mono text-xs font-bold text-gold leading-none">{getInitials(user.name, user.email)}</span>
-                      </div>
-                    )}
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-[22px] h-[22px]" aria-hidden="true">
+                      <circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="1.5" />
+                      <path d="M4 20c0-4.418 3.582-8 8-8s8 3.582 8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                    </svg>
                     <ChevronDown className={`w-3.5 h-3.5 text-ivory-muted transition-transform duration-200 ${isProfileOpen ? 'rotate-180' : ''}`} />
                   </button>
 
@@ -139,7 +131,7 @@ export default function Navigation() {
                       </div>
                       <Link to="/profile" onClick={() => setIsProfileOpen(false)} className="w-full flex items-center gap-3 px-4 py-3 text-ivory-muted hover:text-ivory hover:bg-white/5 transition-colors font-mono text-xs uppercase tracking-widest">
                         <svg viewBox="0 0 24 24" fill="none" className="w-4 h-4"><circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="1.5"/><path d="M4 20c0-4.418 3.582-8 8-8s8 3.582 8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>
-                        <span>My Profile</span>
+                        <span>My Account</span>
                       </Link>
                       <Link to="/track" onClick={() => setIsProfileOpen(false)} className="w-full flex items-center gap-3 px-4 py-3 text-ivory-muted hover:text-ivory hover:bg-white/5 transition-colors font-mono text-xs uppercase tracking-widest">
                         <svg viewBox="0 0 24 24" fill="none" className="w-4 h-4"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
@@ -324,7 +316,7 @@ export default function Navigation() {
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg border border-white/10 text-ivory-muted hover:text-ivory hover:border-white/25 transition-colors font-mono text-xs uppercase tracking-widest"
                 >
-                  Profile
+                  My Account
                 </Link>
                 <Link
                   to="/track"

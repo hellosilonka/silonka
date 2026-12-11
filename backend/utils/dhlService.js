@@ -554,7 +554,9 @@ export async function createShipment(order, weightKg = 1) {
               <EmailAddress>${xmlEscape(shippingAddress.email || 'customer@silonka.com')}</EmailAddress>
             </Contact>
             <Address>
-              <StreetLines>${xmlEscape(shippingAddress.address)}</StreetLines>
+              <StreetLines>${xmlEscape(shippingAddress.address)}</StreetLines>${shippingAddress.address2 ? `
+              <StreetLines2>${xmlEscape(shippingAddress.address2)}</StreetLines2>` : ''}${shippingAddress.state ? `
+              <StreetLines3>${xmlEscape(shippingAddress.state)}</StreetLines3>` : ''}
               <City>${xmlEscape(shippingAddress.city)}</City>
               <PostalCode>${xmlEscape(shippingAddress.postalCode || '')}</PostalCode>
               <CountryCode>${xmlEscape(shippingAddress.countryCode || shippingAddress.country)}</CountryCode>

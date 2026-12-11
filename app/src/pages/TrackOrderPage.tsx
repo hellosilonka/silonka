@@ -105,12 +105,12 @@ function TrackingDetails() {
             />
 
             {/* Hero */}
-            <section className="relative py-16 sm:py-24 border-b border-white/5">
+            <section className="relative pt-6 sm:pt-8 pb-12 sm:pb-16 border-b border-white/5">
                 <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_50%,rgba(212,175,55,0.06),transparent_60%)] pointer-events-none" />
                 <div className="relative px-4 sm:px-6 lg:px-[7vw]">
                     <Link
                         to="/"
-                        className="inline-flex items-center gap-2 text-ivory-muted hover:text-gold transition-colors font-mono text-xs uppercase tracking-widest mb-8"
+                        className="inline-flex items-center gap-2 text-ivory-muted hover:text-gold transition-colors font-mono text-xs uppercase tracking-widest mb-6 sm:mb-8"
                     >
                         <ArrowLeft className="w-4 h-4" />
                         Back to Home
@@ -123,8 +123,8 @@ function TrackingDetails() {
                             Track My Order
                         </h1>
                         <p className="text-ivory-muted leading-relaxed text-base sm:text-lg">
-                            Enter your DHL airway bill number (AWB) to get real-time delivery updates
-                            for your Silonka spice order shipped from Sri Lanka.
+                            Track the journey of your Silonka order. Please enter your DHL Air Waybill (AWB)
+                            number to receive real-time shipping updates from Ceylon (Sri Lanka).
                         </p>
                     </div>
                 </div>
@@ -185,6 +185,16 @@ function TrackingDetails() {
                                 <p className="text-ivory-muted/50 text-xs mt-2">
                                     If your order was placed recently, tracking may not be available yet. Please try again in a few hours.
                                 </p>
+                                {/^\d{10}$/.test(requestedAwb) && (
+                                    <a
+                                        href={`https://www.dhl.com/en/express/tracking.html?AWB=${requestedAwb}`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-2 mt-3 text-gold hover:text-gold-light font-mono text-xs uppercase tracking-wider transition-colors"
+                                    >
+                                        Track {requestedAwb} on DHL.com ↗
+                                    </a>
+                                )}
                             </div>
                         </div>
                     )}

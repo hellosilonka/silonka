@@ -36,9 +36,12 @@ test('imported catalogue has nine products, loaded images and unconverted sample
 test('bark oil offers all eight size and strength combinations at sample USD prices', async ({ page }) => {
   const product = products.find(p => p.id === 'silonka-cinnamon-bark-oil')!;
   await page.goto(`/product/${product._id}`);
-  await expect(page.getByRole('button', { name: /cinnamaldehyde/ })).toHaveCount(8);
-  await page.getByRole('button', { name: /100 ml.*More than 80%/i }).click();
-  await page.getByRole('button', { name: 'Add to Cart', exact: true }).click();
+  await expect(page.getByRole('radio', { name: /cinnamaldehyde/ })).toHaveCount(8);
+  // Size buttons show the size only; the selected price appears in the price and Add to Cart total.
+  await expect(page.getByRole('radio', { name: /\$/ })).toHaveCount(0);
+  await page.getByRole('radio', { name: /100 ml.*More than 80%/i }).click();
+  await expect(page.getByRole('button', { name: /^Add to Cart/ })).toContainText('$99.00');
+  await page.getByRole('button', { name: /^Add to Cart/ }).click();
   const cart = await page.evaluate(() => JSON.parse(localStorage.getItem('silonka_cart_usd_v3') || '{}'));
   expect(cart.items[0]).toMatchObject({ variationId: product.variations[7]._id, price: 99, variant: '100 ml · More than 80% cinnamaldehyde' });
 });
@@ -46,9 +49,9 @@ test('bark oil offers all eight size and strength combinations at sample USD pri
 test('selecting a pet size updates its image and retains the size in the cart', async ({ page }) => {
   const product = products.find(p => p.id === 'silonka-cinnachew')!;
   await page.goto(`/product/${product._id}`);
-  await page.getByRole('button', { name: /^Large/ }).click();
+  await page.getByRole('radio', { name: /^Large/ }).click();
   await expect(page.locator('.product-image-main > div > img')).toHaveAttribute('src', '/products/cinnachew-large.webp');
-  await page.getByRole('button', { name: 'Add to Cart', exact: true }).click();
+  await page.getByRole('button', { name: /^Add to Cart/ }).click();
   const cart = await page.evaluate(() => JSON.parse(localStorage.getItem('silonka_cart_usd_v3') || '{}'));
   expect(cart.items[0]).toMatchObject({ variationId: product.variations[2]._id, price: 16.5, image: '/products/cinnachew-large.webp', variant: 'Large' });
 });

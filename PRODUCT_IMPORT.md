@@ -9,10 +9,10 @@ Imported nine products and 30 selectable options into the configured MongoDB dat
 | Ceylon Cinnamon Leaf Oil | 10 ml: $7.00; 30 ml: $16.00; 50 ml: $24.00; 100 ml: $42.00 |
 | Ceylon Cinnamon Sticks (Alba) | 100 g: $12.00; 250 g: $26.00; 1 kg: $88.00 |
 | Ceylon Cinnamon Candle | 200 g: $22.00 |
-| Silonka CinnaChew — Cinnamon Wood Dog Chew | Small: $9.50; Medium: $12.50; Large: $16.50 |
-| Silonka CinnaTug — Cinnamon Wood & Coco Rope | Small: $12.50; Medium: $16.50; Large: $21.50 |
-| Silonka CinnaBeak — Cinnamon Wood Bird Perch & Chew | Small: $8.50; Medium: $11.50; Large: $15.50 |
-| Silonka CinnaLedge — Cinnamon Wood Bird Platform | Small (5 cm): $8.00; Medium (7.5 cm): $11.00 |
+| CinnaChew — Cinnamon Wood Dog Chew | Small: $9.50; Medium: $12.50; Large: $16.50 |
+| CinnaTug — Cinnamon Wood & Coco Rope | Small: $12.50; Medium: $16.50; Large: $21.50 |
+| CinnaBeak — Cinnamon Wood Bird Perch & Chew | Small: $8.50; Medium: $11.50; Large: $15.50 |
+| CinnaLedge — Cinnamon Wood Bird Platform | Small (5 cm): $8.00; Medium (7.5 cm): $11.00 |
 
 ## Source material
 

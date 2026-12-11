@@ -10,7 +10,7 @@ export interface AdminOrder {
   _id: string; user?: { name: string; email: string } | null; createdAt: string; totalPrice: number;
   currency?: string; isPaid: boolean; paymentStatus?: string; isDelivered: boolean;
   shippingWeightKg?: number;
-  shippingAddress?: { address: string; fullName: string; city: string; country: string; postalCode: string; phone: string };
+  shippingAddress?: { address: string; address2?: string; fullName: string; city: string; state?: string; country: string; postalCode: string; phone: string };
   orderItems?: { name: string; variant?: string; qty: number }[];
   dhl?: { shipmentCreated?: boolean; shipmentCreating?: boolean; pickupConfirmed?: boolean; pickupCreating?: boolean; awbNumber?: string };
 }

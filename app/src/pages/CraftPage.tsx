@@ -12,21 +12,22 @@ const processSteps = [
     title: 'Harvest',
     description: 'We time harvest to the monsoon season when essential oils are at their peak. Each spice is hand-picked at perfect ripeness.',
     icon: Sun,
-    image: '/whole_spices.webp',
+    image: '/craft_harvest.webp',
+    position: 'center 35%',
   },
   {
     number: '02',
     title: 'Sun Drying',
     description: 'No artificial heat. Our spices dry naturally in the Sri Lankan sun, preserving their volatile oils and complex flavors.',
     icon: Wind,
-    image: '/aroma_steam.webp',
+    image: '/craft_sun_drying.webp',
   },
   {
     number: '03',
     title: 'Sorting',
     description: 'Each batch is hand-sorted to remove imperfect specimens. Only the finest make it to our packaging facility.',
     icon: Scale,
-    image: '/pepper_palette.webp',
+    image: '/craft_sorting.webp',
   },
   {
     number: '04',
@@ -42,7 +43,6 @@ const qualityChecks = [
   'Moisture content tested to <12%',
   'Essential oil analysis for potency',
   'Microbial testing for safety',
-  'Traceability to individual farm lot',
 ];
 
 export default function CraftPage() {
@@ -124,7 +124,7 @@ export default function CraftPage() {
               Our Process
             </span>
             <h1 className="font-display text-[clamp(32px,6vw,56px)] text-ivory mb-3 leading-tight">
-              The art of Ceylon Cinnamon craft
+              The art of crafting Ceylon Cinnamon
             </h1>
             <p className="text-sm sm:text-body text-ivory-muted leading-snug px-4">
               From harvest to your hands
@@ -154,7 +154,9 @@ export default function CraftPage() {
                         width={864}
                         height={1184}
                         loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover"
+                        style={'position' in step ? { objectPosition: step.position } : undefined}
                       />
                     </div>
                     {/* Step Number */}
@@ -258,11 +260,14 @@ export default function CraftPage() {
               still on the tree within the last six months.
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
               {[
-                { value: '6', label: 'Months from harvest' },
-                { value: '100%', label: 'Traceable to source' },
-                { value: '0', label: 'Artificial additives' },
+                { value: '100%', label: 'True Ceylon Cinnamon' },
+                { value: '100%', label: 'Certified Organic' },
+                { value: '100%', label: 'Raw Vegan' },
+                { value: '100%', label: 'GMO Free' },
+                { value: 'No', label: 'Added Sulfur' },
+                { value: '100%', label: 'Gluten Free' },
               ].map((stat, index) => (
                 <div key={index} className="p-5 sm:p-6 rounded-card bg-charcoal-card border border-white/5">
                   <p className="font-display text-3xl sm:text-4xl text-gold mb-1 sm:mb-2">{stat.value}</p>

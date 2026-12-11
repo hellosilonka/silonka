@@ -212,3 +212,14 @@ test('customers cannot download labels or create carrier bookings, and unpaid or
     mock.method(Order, 'findOneAndUpdate', async filter => { assert.equal(filter.isPaid, true); return null; });
     assert.equal((await request('/api/dhl/create-shipment', { method: 'POST', body: { orderId } })).status, 409);
 });
+
+test('shipping address accepts optional apartment, state and missing postal code', () => {
+    const full = shippingAddress({ ...address, address2: ' Apt 4B ', state: 'Greater London' });
+    assert.equal(full.address2, 'Apt 4B');
+    assert.equal(full.state, 'Greater London');
+    const noPostal = shippingAddress({ ...address, postalCode: '', countryCode: 'ae', country: 'United Arab Emirates' });
+    assert.equal(noPostal.postalCode, '');
+    assert.equal(noPostal.countryCode, 'AE');
+    assert.equal('address2' in noPostal, false);
+    assert.throws(() => shippingAddress({ ...address, state: 'x'.repeat(101) }), /state or province/);
+});

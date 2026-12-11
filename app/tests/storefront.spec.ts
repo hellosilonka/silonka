@@ -35,10 +35,10 @@ async function seedCart(page: Page, item = cartItem) {
   }, { item });
 }
 async function address(page: Page) {
-  await page.getByLabel('Phone with country code').fill('+441234567890');
-  await page.getByLabel('Street address').fill('1 Main Street');
+  await page.getByLabel('Phone Number').fill('+441234567890');
+  await page.getByLabel('Address', { exact: true }).fill('1 Main Street');
   await page.getByLabel('City', { exact: true }).fill('London');
-  await page.getByLabel('Postal code').fill('SW1A 1AA');
+  await page.getByLabel('ZIP / Postal Code').fill('SW1A 1AA');
   await page.getByLabel('Country', { exact: true }).selectOption('GB');
 }
 test.beforeEach(async ({ page }) => fixtures(page));
@@ -126,7 +126,8 @@ test('product options and selected quantity are retained in the cart', async ({ 
   await page.goto(`/product/${productId}`);
   await page.getByRole('button', { name: 'Increase product quantity' }).click();
   await page.getByRole('button', { name: 'Increase product quantity' }).click();
-  await page.getByRole('button', { name: 'Add to Cart', exact: true }).click();
+  await expect(page.getByRole('button', { name: /^Add to Cart/ })).toContainText('$64.50');
+  await page.getByRole('button', { name: /^Add to Cart/ }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
   const items = await page.evaluate(() => JSON.parse(localStorage.getItem('silonka_cart_usd_v3') || '{}').items);
   expect(items).toHaveLength(1);

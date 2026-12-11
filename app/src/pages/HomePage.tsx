@@ -145,7 +145,7 @@ export default function HomePage() {
   return (
     <div className="relative">
       <SEOHead
-        title="Silonka — Buy Ceylon Cinnamon | True Cinnamon (Cinnamomum verum) | Ships Worldwide"
+        title="Silonka | THE MASTERPIECE OF CEYLON CINNAMON"
         description="Buy authentic Ceylon Cinnamon (Cinnamomum verum) — the world's only true cinnamon. Single-origin, hand-harvested from Sri Lanka's hill country. Low coumarin. Ships Worldwide."
         keywords="buy Ceylon cinnamon, Ceylon cinnamon USA, true cinnamon UK, Ceylon cinnamon Europe, Cinnamomum verum, organic Ceylon cinnamon, Ceylon cinnamon sticks, Ceylon black pepper, low coumarin cinnamon, premium spices Sri Lanka, Silonka"
         canonicalPath="/"
@@ -202,15 +202,15 @@ export default function HomePage() {
             ref={titleRef}
             className="font-display text-[clamp(36px,10vw,100px)] text-ivory leading-[0.9] mb-4 sm:mb-6 perspective-1000"
           >
-            <span className="word inline-block">Silonka</span>
+            <span className="word inline-block uppercase">Silonka</span>
           </h1>
 
           {/* Subtitle */}
           <p
             ref={subtitleRef}
-            className="text-base sm:text-lg md:text-xl text-ivory/70 max-w-xl mb-8 sm:mb-10 leading-relaxed px-4"
+            className="font-display text-[clamp(22px,4.2vw,44px)] text-ivory/90 max-w-4xl mb-8 sm:mb-10 leading-tight px-4"
           >
-            The magical harvest born from the mist-veiled highlands of Ceylon.
+            The Masterpiece of Ceylon Cinnamon
           </p>
 
           {/* CTA Buttons */}
@@ -235,7 +235,7 @@ export default function HomePage() {
       </section>
 
       {/* Featured Products Section */}
-      <section id="featured" className="relative py-16 sm:py-24 lg:py-32 bg-charcoal">
+      <section id="featured" className="relative pt-16 sm:pt-24 lg:pt-32 pb-10 sm:pb-12 lg:pb-16 bg-charcoal">
         <div className="absolute inset-0 vignette pointer-events-none" />
 
         <div className="relative px-4 sm:px-6 lg:px-[7vw]">
@@ -248,8 +248,7 @@ export default function HomePage() {
               Our Signature Collection
             </h2>
             <p className="text-sm sm:text-body text-ivory-muted max-w-xl mx-auto px-4">
-              Each spice is hand-selected from smallholder farms and processed
-              in small batches to preserve its essential oils.
+              Crafted from the magical harvest that enchanted the world
             </p>
           </div>
 
@@ -289,11 +288,11 @@ export default function HomePage() {
       </section>
 
       {/* Story Preview Section */}
-      <section className="relative py-16 sm:py-24 lg:py-32 bg-charcoal-light">
+      <section className="relative pt-10 sm:pt-12 lg:pt-16 pb-16 sm:pb-24 lg:pb-32 bg-charcoal-light">
         <div className="absolute inset-0 vignette pointer-events-none" />
 
         <div className="relative px-4 sm:px-6 lg:px-[7vw]">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-16 items-center lg:items-start">
             {/* Image */}
             <div className="relative order-2 lg:order-1">
               <div className="aspect-[4/5] rounded-card overflow-hidden flex items-center justify-center p-4 lg:p-8">
@@ -377,33 +376,11 @@ export default function HomePage() {
               Testimonials
             </span>
             <h2 className="font-display text-[clamp(24px,4vw,40px)] text-ivory">
-              What Chefs Say
+              What Our Customers Say
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
-            {testimonials.map((testimonial, index) => (
-              <div
-                key={index}
-                className="p-6 sm:p-8 rounded-card bg-charcoal border border-white/5 hover:border-gold/20 transition-colors"
-              >
-                <div className="flex gap-1 mb-4 sm:mb-6">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-3 h-3 sm:w-4 sm:h-4 text-gold fill-gold" />
-                  ))}
-                </div>
-                <p className="text-ivory/90 text-sm sm:text-base leading-relaxed mb-4 sm:mb-6">
-                  "{testimonial.quote}"
-                </p>
-                <div>
-                  <p className="font-display text-base sm:text-lg text-ivory">{testimonial.name}</p>
-                  <p className="font-mono text-[10px] sm:text-label text-ivory-muted uppercase">
-                    {testimonial.role}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <TestimonialSlider />
         </div>
       </section>
     </div>
@@ -415,7 +392,7 @@ const qualityFeatures = [
   {
     icon: Leaf,
     title: 'Single Origin',
-    description: 'Every spice comes from a specific region in Sri Lanka, traceable to the farm.',
+    description: 'Every spice comes from a specific region in Ceylon, traceable to the farm.',
   },
   {
     icon: Star,
@@ -429,24 +406,122 @@ const qualityFeatures = [
   },
 ];
 
-// Testimonials Data
+// Customer comments (supplied by Silonka)
 const testimonials = [
-  {
-    quote: "The cinnamon is outrageously fragrant—my pastry chef noticed immediately.",
-    name: "Elena M.",
-    role: "Pastry Chef",
-  },
-  {
-    quote: "Finally, a pepper with actual heat and complexity. Night and day difference.",
-    name: "Rohan S.",
-    role: "Home Cook",
-  },
-  {
-    quote: "Guests ask about the spices on every plate. We've switched our entire menu.",
-    name: "Isaac T.",
-    role: "Chef-Owner",
-  },
+  'Without a doubt, this is true Ceylon cinnamon.',
+  'I looked everywhere, and finally found the perfect place to buy Ceylon cinnamon.',
+  'Cassia fooled us, but Silonka gave us the real Ceylon cinnamon.',
+  'Lowest coumarin - safe for daily use. It extends our lives. I love Ceylon cinnamon.',
+  'My dog goes crazy for this cinnamon dog chew :)',
 ];
+
+// Horizontal comment slider: swipe/drag by hand on touch devices and
+// trackpads, or use the arrow buttons. Native scroll-snap keeps it light.
+function TestimonialSlider() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(true);
+
+  const updateArrows = () => {
+    const track = trackRef.current;
+    if (!track) return;
+    setCanPrev(track.scrollLeft > 4);
+    setCanNext(track.scrollLeft + track.clientWidth < track.scrollWidth - 4);
+  };
+
+  useEffect(() => {
+    updateArrows();
+    window.addEventListener('resize', updateArrows);
+    return () => window.removeEventListener('resize', updateArrows);
+  }, []);
+
+  // Mouse drag (touch devices already swipe natively).
+  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse' || !trackRef.current) return;
+    drag.current = { x: e.clientX, left: trackRef.current.scrollLeft, moved: false };
+    trackRef.current.style.scrollSnapType = 'none';
+    trackRef.current.style.scrollBehavior = 'auto';
+  };
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!drag.current || !trackRef.current) return;
+    const dx = e.clientX - drag.current.x;
+    if (Math.abs(dx) > 3) drag.current.moved = true;
+    trackRef.current.scrollLeft = drag.current.left - dx;
+  };
+  const endDrag = () => {
+    if (!drag.current || !trackRef.current) return;
+    drag.current = null;
+    trackRef.current.style.scrollSnapType = '';
+    trackRef.current.style.scrollBehavior = '';
+  };
+
+  const scrollByCard = (direction: 1 | -1) => {
+    const track = trackRef.current;
+    const card = track?.querySelector<HTMLElement>('[data-slide]');
+    if (!track || !card) return;
+    track.scrollBy({ left: direction * (card.offsetWidth + 24), behavior: 'smooth' });
+  };
+
+  return (
+    <div className="relative">
+      <div
+        ref={trackRef}
+        onScroll={updateArrows}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerLeave={endDrag}
+        data-lenis-prevent
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Customer comments"
+        tabIndex={0}
+        className="flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus:outline-none cursor-grab active:cursor-grabbing select-none"
+      >
+        {testimonials.map((quote, index) => (
+          <figure
+            key={index}
+            data-slide
+            aria-roledescription="slide"
+            aria-label={`${index + 1} of ${testimonials.length}`}
+            className="snap-start shrink-0 basis-[85%] sm:basis-[calc(50%-12px)] lg:basis-[calc(33.333%-16px)] p-6 sm:p-8 rounded-card bg-charcoal border border-white/5 hover:border-gold/20 transition-colors flex flex-col"
+          >
+            <div className="flex gap-1 mb-4 sm:mb-6">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} className="w-3 h-3 sm:w-4 sm:h-4 text-gold fill-gold" />
+              ))}
+            </div>
+            <blockquote className="text-ivory/90 text-base sm:text-lg leading-relaxed font-display">
+              "{quote}"
+            </blockquote>
+          </figure>
+        ))}
+      </div>
+
+      <div className="flex justify-center gap-3 mt-6 sm:mt-8">
+        <button
+          type="button"
+          onClick={() => scrollByCard(-1)}
+          disabled={!canPrev}
+          aria-label="Previous comment"
+          className="w-11 h-11 rounded-full border border-gold/40 text-gold flex items-center justify-center hover:bg-gold hover:text-charcoal transition-colors disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-gold"
+        >
+          <ArrowRight className="w-4 h-4 rotate-180" />
+        </button>
+        <button
+          type="button"
+          onClick={() => scrollByCard(1)}
+          disabled={!canNext}
+          aria-label="Next comment"
+          className="w-11 h-11 rounded-full border border-gold/40 text-gold flex items-center justify-center hover:bg-gold hover:text-charcoal transition-colors disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-gold"
+        >
+          <ArrowRight className="w-4 h-4" />
+        </button>
+      </div>
+    </div>
+  );
+}
 
 // Product Card Component
 function ProductCard({ product, index }: { product: Product; index: number }) {

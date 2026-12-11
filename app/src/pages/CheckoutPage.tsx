@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, CreditCard, Loader2, MapPin, ShieldCheck, ShoppingBag, Truck } from 'lucide-react';
+import { ArrowLeft, ChevronDown, CreditCard, Loader2, MapPin, ShieldCheck, ShoppingBag, Truck } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useAuth } from '@/context/AuthContext';
 import { getCheckoutQuote, getPaymentConfig, createOrder, createPayHerePayment, errorMessage, type ShippingAddress, type CheckoutQuote } from '@/lib/api';
@@ -9,15 +9,29 @@ import { cartKey } from '@/lib/cart';
 import SEOHead from '@/components/SEOHead';
 
 const money = (amount: number) => new Intl.NumberFormat('en', { style: 'currency', currency: 'USD' }).format(amount);
-const emptyAddress: ShippingAddress = { fullName: '', email: '', phone: '', address: '', city: '', postalCode: '', country: '', countryCode: '' };
-const addressFields = [
-  { key: 'fullName', label: 'Full name', type: 'text', auto: 'name', max: 100 },
-  { key: 'email', label: 'Email address', type: 'email', auto: 'email', max: 254 },
-  { key: 'phone', label: 'Phone with country code', type: 'tel', auto: 'tel', max: 30 },
-  { key: 'address', label: 'Street address', type: 'text', auto: 'street-address', max: 250 },
-  { key: 'city', label: 'City', type: 'text', auto: 'address-level2', max: 100 },
-  { key: 'postalCode', label: 'Postal code', type: 'text', auto: 'postal-code', max: 30 },
-] as const;
+const emptyAddress: ShippingAddress = { fullName: '', email: '', phone: '', address: '', address2: '', city: '', state: '', postalCode: '', country: '', countryCode: '' };
+type AddressFieldKey = Exclude<keyof ShippingAddress, 'country' | 'countryCode'>;
+// Layout follows the approved delivery form: each row lists its fields and
+// grid spans (6-column grid on larger screens, stacked on phones).
+const addressRows: { key: AddressFieldKey; label: string; type: string; auto: string; max: number; span: string; placeholder: string; optional?: boolean }[][] = [
+  [
+    { key: 'fullName', label: 'Full Name', type: 'text', auto: 'name', max: 100, span: 'sm:col-span-3', placeholder: 'John Doe' },
+    { key: 'email', label: 'Email Address', type: 'email', auto: 'email', max: 254, span: 'sm:col-span-3', placeholder: 'john.doe@example.com' },
+  ],
+  [{ key: 'phone', label: 'Phone Number (with country code)', type: 'tel', auto: 'tel', max: 30, span: 'sm:col-span-6', placeholder: '+1 555 123 4567' }],
+  [{ key: 'address', label: 'Address', type: 'text', auto: 'address-line1', max: 250, span: 'sm:col-span-6', placeholder: '123 Main Street' }],
+  [
+    { key: 'address2', label: 'Apartment, Suite, etc. (Optional)', type: 'text', auto: 'address-line2', max: 100, span: 'sm:col-span-3', placeholder: 'Apt 4B', optional: true },
+    { key: 'city', label: 'City', type: 'text', auto: 'address-level2', max: 100, span: 'sm:col-span-3', placeholder: 'New York' },
+  ],
+];
+const stateField = { key: 'state', label: 'State / Province', auto: 'address-level1', max: 100, placeholder: 'New York' } as const;
+const postalField = { key: 'postalCode', label: 'ZIP / Postal Code', auto: 'postal-code', max: 30, placeholder: '10001' } as const;
+// Destinations that do not use postal codes; the field is optional there.
+const NO_POSTAL_CODE = new Set(['AE', 'AG', 'AO', 'AW', 'BF', 'BI', 'BJ', 'BO', 'BS', 'BW', 'BZ', 'CD', 'CF', 'CG', 'CI', 'CK', 'CM', 'CW', 'DJ', 'DM', 'ER', 'FJ', 'GA', 'GD', 'GH', 'GM', 'GQ', 'GY', 'HK', 'IE', 'JM', 'KI', 'KM', 'KN', 'KP', 'LY', 'ML', 'MO', 'MR', 'MW', 'NR', 'NU', 'QA', 'RW', 'SB', 'SC', 'SL', 'SO', 'SR', 'SS', 'ST', 'SX', 'SY', 'TD', 'TG', 'TK', 'TL', 'TO', 'TT', 'TV', 'UG', 'VU', 'YE', 'ZW']);
+const boxClass = 'block rounded-lg bg-charcoal border border-white/15 px-3.5 pt-2 pb-2.5 focus-within:border-gold transition-colors';
+const boxLabelClass = 'block text-[11px] text-ivory-muted mb-0.5';
+const boxInputClass = 'w-full min-w-0 bg-transparent text-ivory text-sm placeholder:text-ivory-muted/40 outline-none';
 export default function CheckoutPage() {
   const { items, totalPrice } = useCart();
   const { user, loading: authLoading } = useAuth();
@@ -70,7 +84,7 @@ export default function CheckoutPage() {
     finally { busyRef.current = false; setBusy(false); }
   };
   if (authLoading) return <div role="status" className="pt-40 min-h-[60vh] text-center text-ivory">Loading checkout…</div>;
-  if (!items.length) return <div className="pt-40 pb-20 px-6 min-h-[70vh] text-center"><ShoppingBag className="mx-auto mb-4 text-gold" size={48} /><h1 className="font-display text-3xl text-ivory mb-4">Your cart is empty</h1><Link to="/shop" className="btn-gold inline-block">Browse spices</Link></div>;
+  if (!items.length) return <div className="pt-40 pb-20 px-6 min-h-[70vh] text-center"><ShoppingBag className="mx-auto mb-4 text-gold" size={48} /><h1 className="font-display text-3xl text-ivory mb-4">Your cart is empty</h1><Link to="/shop" className="btn-gold inline-block">Browse products</Link></div>;
   if (!user) return <div className="pt-40 pb-20 px-6 min-h-[70vh] text-center"><h1 className="font-display text-3xl text-ivory mb-4">Sign in to checkout</h1><p className="text-ivory-muted mb-8">Your cart is saved. Sign in to securely place and track your order.</p><Link to="/login?redirect=%2Fcheckout" className="btn-gold inline-block">Sign in</Link><Link to="/signup?redirect=%2Fcheckout" className="block text-gold mt-5">Create an account</Link></div>;
   return <div className="min-h-screen bg-charcoal pt-28 pb-16 px-4">
     <SEOHead title="Secure checkout — Silonka" description="Review your shipping and pay securely with PayHere." canonicalPath="/checkout" noIndex />
@@ -84,17 +98,39 @@ export default function CheckoutPage() {
         <section className="lg:col-span-3 bg-charcoal-card rounded-2xl p-5 sm:p-8 border border-white/10">
           {validReview ? <div>
             <h2 className="font-display text-xl text-ivory mb-5 flex gap-2"><MapPin className="text-gold" size={22} /> Delivery address</h2>
-            <address className="not-italic text-ivory-muted leading-relaxed mb-6">{effectiveAddress.fullName}<br />{effectiveAddress.address}<br />{effectiveAddress.city}, {effectiveAddress.postalCode}<br />{effectiveAddress.country}<br />{effectiveAddress.email}<br />{effectiveAddress.phone}</address>
+            <address className="not-italic text-ivory-muted leading-relaxed mb-6">{effectiveAddress.fullName}<br />{effectiveAddress.address}{effectiveAddress.address2 && <><br />{effectiveAddress.address2}</>}<br />{[effectiveAddress.city, effectiveAddress.state, effectiveAddress.postalCode].filter(Boolean).join(', ')}<br />{effectiveAddress.country}<br />{effectiveAddress.email}<br />{effectiveAddress.phone}</address>
             <button onClick={() => setReview(null)} disabled={busy} className="text-gold underline mb-6">Edit delivery details</button>
             <div className="p-4 rounded-xl bg-charcoal text-ivory-muted text-sm mb-6"><ShieldCheck className="text-gold mb-2" />You’ll enter payment details on PayHere’s secure page. Your order is confirmed after PayHere verifies payment.</div>
             {config?.mode === 'sandbox' && <p className="text-amber-300 mb-4" role="status">Test checkout: use PayHere sandbox payment details.</p>}
             <p className="text-sm text-ivory-muted mb-5">By placing this order, you agree to our <Link to="/terms-and-conditions" className="text-gold underline">terms</Link> and <Link to="/refund-policy" className="text-gold underline">refund policy</Link>.</p>
             <button onClick={pay} disabled={busy || !config?.available} className="btn-gold w-full flex items-center justify-center gap-2 disabled:opacity-50">{busy ? <Loader2 className="animate-spin" size={18} /> : <CreditCard size={18} />}{busy ? 'Opening secure payment…' : `Pay ${money(review.quote.totalPrice)} with PayHere`}</button>
-          </div> : <form onSubmit={getQuote} className="grid sm:grid-cols-2 gap-5" aria-busy={busy}>
-            {addressFields.map(field => <div key={field.key} className={field.key === 'address' || field.key === 'fullName' ? 'sm:col-span-2' : ''}><label htmlFor={field.key} className="block text-ivory-muted text-sm mb-2">{field.label}</label><input id={field.key} name={field.key} type={field.type} autoComplete={field.auto} maxLength={field.max} required value={effectiveAddress[field.key]} onChange={event => { setAddress(prev => ({ ...prev, [field.key]: event.target.value })); if (field.key === 'fullName' || field.key === 'email') setEditedContact(prev => ({ ...prev, [field.key]: true })); }} className="w-full min-w-0 p-3 rounded-xl bg-charcoal border border-white/15 text-ivory focus:border-gold outline-none" /></div>)}
-            <div className="sm:col-span-2"><label htmlFor="country" className="block text-ivory-muted text-sm mb-2">Country</label><select id="country" autoComplete="country" required value={address.countryCode} onChange={event => { const country = COUNTRIES.find(c => c.code === event.target.value); setAddress(prev => ({ ...prev, countryCode: country?.code || '', country: country?.name || '' })); }} className="w-full p-3 rounded-xl bg-charcoal border border-white/15 text-ivory"><option value="">Select delivery country</option>{COUNTRIES.map(country => <option key={country.code} value={country.code}>{country.name}</option>)}</select></div>
-            <p className="sm:col-span-2 text-sm text-ivory-muted">DHL shipping is calculated for your complete address and cart. Import duties, if applicable, are payable on delivery.</p>
-            <button type="submit" disabled={busy || !config?.available} className="sm:col-span-2 btn-gold flex items-center justify-center gap-2 disabled:opacity-50">{busy && <Loader2 className="animate-spin" size={18} />}{busy ? 'Calculating shipping…' : 'Review order'}</button>
+          </div> : <form onSubmit={getQuote} aria-busy={busy}>
+            <h2 className="font-display text-2xl text-ivory mb-1">Delivery Information</h2>
+            <p className="text-ivory-muted text-sm mb-6">Please fill in your details to continue.</p>
+            <div className="grid grid-cols-1 sm:grid-cols-6 gap-3 sm:gap-4">
+              {addressRows.flat().map(field => <label key={field.key} htmlFor={field.key} className={`${boxClass} ${field.span}`}>
+                <span className={boxLabelClass}>{field.label}</span>
+                <input id={field.key} name={field.key} type={field.type} autoComplete={field.auto} maxLength={field.max} required={!field.optional} placeholder={field.placeholder} value={effectiveAddress[field.key]} onChange={event => { setAddress(prev => ({ ...prev, [field.key]: event.target.value })); if (field.key === 'fullName' || field.key === 'email') setEditedContact(prev => ({ ...prev, [field.key]: true })); }} className={boxInputClass} />
+              </label>)}
+              <label htmlFor={stateField.key} className={`${boxClass} sm:col-span-2`}>
+                <span className={boxLabelClass}>{stateField.label}</span>
+                <input id={stateField.key} name={stateField.key} type="text" autoComplete={stateField.auto} maxLength={stateField.max} placeholder={stateField.placeholder} value={address.state} onChange={event => setAddress(prev => ({ ...prev, state: event.target.value }))} className={boxInputClass} />
+              </label>
+              <label htmlFor={postalField.key} className={`${boxClass} sm:col-span-2`}>
+                <span className={boxLabelClass}>{postalField.label}{NO_POSTAL_CODE.has(address.countryCode) && ' (Optional)'}</span>
+                <input id={postalField.key} name={postalField.key} type="text" autoComplete={postalField.auto} maxLength={postalField.max} required={!NO_POSTAL_CODE.has(address.countryCode)} placeholder={postalField.placeholder} value={address.postalCode} onChange={event => setAddress(prev => ({ ...prev, postalCode: event.target.value }))} className={boxInputClass} />
+              </label>
+              <div className={`${boxClass} sm:col-span-2 relative`}>
+                <label htmlFor="country" className={boxLabelClass}>Country</label>
+                <select id="country" name="country" autoComplete="country" required value={address.countryCode} onChange={event => { const country = COUNTRIES.find(c => c.code === event.target.value); setAddress(prev => ({ ...prev, countryCode: country?.code || '', country: country?.name || '' })); }} className={`${boxInputClass} appearance-none pr-6 cursor-pointer [&>option]:bg-charcoal`}>
+                  <option value="">Select country</option>
+                  {COUNTRIES.map(country => <option key={country.code} value={country.code}>{country.name}</option>)}
+                </select>
+                <ChevronDown aria-hidden="true" size={16} className="absolute right-3 bottom-3 text-ivory-muted pointer-events-none" />
+              </div>
+            </div>
+            <p className="text-sm text-ivory-muted mt-6 mb-5">DHL shipping is calculated for your complete address and cart. Import duties, if applicable, are payable on delivery.</p>
+            <button type="submit" disabled={busy || !config?.available} className="w-full btn-gold flex items-center justify-center gap-2 disabled:opacity-50">{busy && <Loader2 className="animate-spin" size={18} />}{busy ? 'Calculating shipping…' : 'Review order'}</button>
           </form>}
         </section>
         <aside className="lg:col-span-2 bg-charcoal-card rounded-2xl p-5 sm:p-6 border border-white/10 self-start">

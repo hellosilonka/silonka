@@ -9,7 +9,14 @@ export const ORDER_CURRENCY = 'USD';
 export const cents = value => Math.round((value + Number.EPSILON) * 100);
 export function shippingAddress(input) {
     if (!input || typeof input !== 'object') throw httpError(400, 'Shipping address is required.');
-    const address = Object.fromEntries(['address', 'city', 'postalCode', 'country', 'fullName', 'phone'].map(key => [key, textField(input[key], key, key === 'address' ? 250 : 100)]));
+    const address = Object.fromEntries(['address', 'city', 'country', 'fullName', 'phone'].map(key => [key, textField(input[key], key, key === 'address' ? 250 : 100)]));
+    // Optional: apartment/suite line, state/province, and postal code
+    // (not every destination country uses postal codes).
+    const optional = { address2: ['apartment or suite', 100], state: ['state or province', 100], postalCode: ['postal code', 30] };
+    for (const [key, [label, max]] of Object.entries(optional)) {
+        const value = textField(input[key] ?? '', label, max, false);
+        if (value || key === 'postalCode') address[key] = value;
+    }
     address.countryCode = textField(input.countryCode, 'country code', 2).toUpperCase();
     if (!/^[A-Z]{2}$/.test(address.countryCode) || !/^[+\d\s().-]{7,30}$/.test(address.phone)) throw httpError(400, 'Please check your country and phone number.');
     address.email = emailField(input.email);

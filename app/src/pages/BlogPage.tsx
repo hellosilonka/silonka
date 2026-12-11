@@ -69,15 +69,16 @@ export default function BlogPage() {
       />
 
       {/* Hero */}
-      <section className="relative py-16 sm:py-24 border-b border-white/5">
+      <section className="relative py-8 sm:py-12 lg:py-16 border-b border-white/5">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_40%_60%,rgba(212,175,55,0.07),transparent_60%)] pointer-events-none" />
         <div className="relative px-4 sm:px-6 lg:px-[7vw]">
-          <div className="max-w-2xl mx-auto text-center">
-            <span className="font-mono text-label text-gold uppercase tracking-[0.2em] mb-4 block">
+          <div className="max-w-3xl mx-auto text-center">
+            <span className="font-mono text-[10px] sm:text-label text-gold uppercase tracking-[0.2em] mb-2 block">
               The Silonka Journal
             </span>
-            <h1 className="font-display text-[clamp(36px,5vw,64px)] text-ivory mb-4 leading-tight">
-              There is only one true cinnamon. It comes from Sri Lanka.
+            <h1 className="font-display text-[clamp(32px,5vw,56px)] text-ivory mb-3 leading-tight">
+              <span className="block">There is only one true cinnamon.</span>
+              <span className="block">It comes from Sri Lanka.</span>
             </h1>
           </div>
         </div>
