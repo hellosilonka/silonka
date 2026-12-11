@@ -105,54 +105,41 @@ function ProfileDetails() {
         .toUpperCase()
         .slice(0, 2);
 
-    const memberSince = user.createdAt ? new Date(user.createdAt) : null;
-
     return (
         <div className="min-h-screen bg-charcoal pt-20">
             <SEOHead
-                title="My Profile — Silonka"
+                title="My Account — Silonka"
                 description="View your Silonka profile, order history, and track your DHL shipments."
                 canonicalPath="/profile"
                 noIndex
             />
 
             {/* Hero */}
-            <section className="relative py-12 sm:py-16 border-b border-white/5">
+            <section className="relative pt-6 sm:pt-8 pb-10 sm:pb-12 border-b border-white/5">
                 <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_60%_50%,rgba(212,175,55,0.06),transparent_60%)] pointer-events-none" />
                 <div className="relative px-4 sm:px-6 lg:px-[7vw]">
-                    <Link to="/" className="inline-flex items-center gap-2 text-ivory-muted hover:text-gold transition-colors font-mono text-xs uppercase tracking-widest mb-8">
+                    <Link to="/" className="inline-flex items-center gap-2 text-ivory-muted hover:text-gold transition-colors font-mono text-xs uppercase tracking-widest mb-6 sm:mb-8">
                         <ArrowLeft className="w-4 h-4" />
                         Back to Home
                     </Link>
 
-                    {/* Profile card */}
-                    <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 max-w-3xl">
-                        {/* Avatar */}
-                        <div className="relative flex-shrink-0">
-                            {user.picture ? (
-                                <img src={user.picture} alt={user.name} className="w-20 h-20 rounded-2xl object-cover border-2 border-gold/30" />
-                            ) : (
-                                <div className="w-20 h-20 rounded-2xl bg-gold/10 border-2 border-gold/30 flex items-center justify-center">
-                                    <span className="font-display text-2xl text-gold">{initials}</span>
-                                </div>
-                            )}
-                            <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-green-500 border-2 border-charcoal" />
+                    <span className="font-mono text-[10px] sm:text-label text-gold uppercase tracking-[0.2em] mb-2 block">My Account</span>
+
+                    {/* Account card */}
+                    <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-6 max-w-3xl p-5 sm:p-6 rounded-2xl bg-charcoal-card border border-white/5">
+                        <div className="w-14 h-14 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center flex-shrink-0">
+                            <span className="font-display text-xl text-gold">{initials}</span>
                         </div>
 
-                        <div className="flex-1">
-                            <h1 className="font-display text-3xl sm:text-4xl text-ivory mb-1">{user.name}</h1>
-                            <div className="flex items-center gap-2 text-ivory-muted text-sm mb-3">
-                                <Mail className="w-3.5 h-3.5" />
-                                {user.email}
+                        <div className="flex-1 min-w-0">
+                            <h1 className="font-display text-2xl sm:text-3xl text-ivory mb-1 break-words">{user.name}</h1>
+                            <div className="flex items-center gap-2 text-ivory-muted text-sm mb-3 min-w-0">
+                                <Mail className="w-3.5 h-3.5 flex-shrink-0" />
+                                <span className="truncate">{user.email}</span>
                             </div>
-                            <div className="flex flex-wrap gap-3">
-                                <span className="px-3 py-1 rounded-full bg-gold/10 text-gold text-[11px] font-mono uppercase tracking-wider border border-gold/20">
-                                    {orders.length} Orders
-                                </span>
-                                <span className="px-3 py-1 rounded-full bg-white/5 text-ivory-muted text-[11px] font-mono uppercase tracking-wider border border-white/10">
-                                    {memberSince ? `Member since ${memberSince.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}` : 'Silonka member'}
-                                </span>
-                            </div>
+                            <span className="inline-flex px-3 py-1 rounded-full bg-gold/10 text-gold text-[11px] font-mono uppercase tracking-wider border border-gold/20">
+                                {loading ? 'Loading orders…' : `${orders.length} ${orders.length === 1 ? 'Order' : 'Orders'}`}
+                            </span>
                         </div>
 
                         <button

@@ -54,7 +54,7 @@ export default function AdminOrders({ orders, page, pages, loading, busyId, sele
           {open && <tr className="adm-detail-row" id={detailId}><td colSpan={8}><div className="adm-order-detail">
             <div><h3>Ship to</h3>{address ? <address>
               <strong>{address.fullName}</strong>
-              <span>{[address.address, address.city, address.postalCode].filter(Boolean).join(', ')}</span>
+              <span>{[address.address, address.address2, address.city, address.state, address.postalCode].filter(Boolean).join(', ')}</span>
               <span>{address.country}</span>
               {address.phone && <a href={`tel:${address.phone}`}>{address.phone}</a>}
               {order.user?.email && <a href={`mailto:${order.user.email}`}>{order.user.email}</a>}

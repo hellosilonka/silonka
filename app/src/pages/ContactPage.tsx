@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Mail, Phone, MapPin, Send, Instagram, Check } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Instagram, Facebook, Check } from 'lucide-react';
 import SEOHead, { faqSchema, breadcrumbSchema } from '@/components/SEOHead';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -82,7 +82,7 @@ export default function ContactPage() {
           faqSchema([
             { question: 'How long does shipping take?', answer: 'Orders are dispatched within 1–2 business days, and DHL Express delivery takes 2–5 business days, so most orders arrive within 3–7 business days. Please see our Shipping Policy for full details.' },
             { question: 'What is your return policy?', answer: 'Unopened items in their original sealed packaging may be returned within 30 days from the date of delivery. Please see our Refund Policy for full details.' },
-            { question: 'Are your spices organic?', answer: 'Yes, all our partner farms are certified organic.' },
+            { question: 'Are your spices organic?', answer: 'Yes, all our partner Ceylon cinnamon estates are certified organic.' },
             { question: 'Do you offer wholesale?', answer: 'Absolutely. Contact us for wholesale pricing and bulk orders.' },
           ]),
         ]}
@@ -146,13 +146,26 @@ export default function ContactPage() {
               {/* Social */}
               <div>
                 <p className="font-mono text-[10px] sm:text-label text-ivory-muted uppercase mb-3 sm:mb-4">Follow Us</p>
-                <a
-                  href="#"
-                  className="inline-flex items-center gap-2 sm:gap-3 text-ivory hover:text-gold transition-colors text-sm sm:text-base"
-                >
-                  <Instagram className="w-4 h-4 sm:w-5 sm:h-5" />
-                  @silonka
-                </a>
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                  <a
+                    href="https://www.instagram.com/_silonka_/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 sm:gap-3 text-ivory hover:text-gold transition-colors text-sm sm:text-base"
+                  >
+                    <Instagram className="w-4 h-4 sm:w-5 sm:h-5" />
+                    @_silonka_
+                  </a>
+                  <a
+                    href="https://www.facebook.com/share/188EST6DJL/?mibextid=wwXIfr"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 sm:gap-3 text-ivory hover:text-gold transition-colors text-sm sm:text-base"
+                  >
+                    <Facebook className="w-4 h-4 sm:w-5 sm:h-5" />
+                    Silonka
+                  </a>
+                </div>
               </div>
 
               {/* Bulk Orders CTA */}
@@ -295,7 +308,7 @@ export default function ContactPage() {
               },
               {
                 q: 'Are your spices organic?',
-                a: 'Yes, all our partner farms are certified organic.',
+                a: 'Yes, all our partner Ceylon cinnamon estates are certified organic.',
               },
               {
                 q: 'Do you offer wholesale?',

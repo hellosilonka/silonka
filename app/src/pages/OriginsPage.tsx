@@ -35,7 +35,7 @@ const timelineEvents = [
     year: 'Today',
     title: "Sri Lanka's Spice Legacy",
     description: 'Sri Lanka is responsible for producing over 80% of the world\'s "True Cinnamon." Despite technological advancements and industrial changes, Sri Lanka\'s spice cultivators remain rooted in centuries-old traditions—hand-picking bark, sun-drying pepper vines, and hand-picking clove buds at dawn. This ensures the utmost care and delicacy of skill preserves the true essence of the spice.',
-    image: '/Today_opt.webp',
+    image: '/origins_today.webp',
   },
 ];
 
@@ -43,7 +43,7 @@ const spices = [
   {
     name: 'Ceylon Cinnamon',
     subtitle: 'Cinnamomum verum — The World\'s "True Cinnamon"',
-    region: 'Western Province (Galle, Matara, Kalutara)',
+    region: 'Southern Province (Galle, Matara, Kalutara)',
     image: '/cinnamon_signature.webp',
     facts: [
       'Dubbed the world\'s "True Cinnamon" for its fine quality',
@@ -62,7 +62,7 @@ The quills are then dried in the shade, never directly in the sun, in order to p
     name: 'Black Pepper',
     subtitle: 'Piper nigrum — The Black Gold',
     region: 'Kandy, Matale & Kurunegala Districts',
-    image: '/pepper_palette.webp',
+    image: '/origins_black_pepper.webp',
     facts: [
       'Known as "Black Gold" among the traders and merchants of old',
       'Widely traded across the Indian Ocean as both a seasoning agent and a preservative',
@@ -80,7 +80,7 @@ The harvest season follows the northeast monsoon — farmers and their families 
     name: 'Cloves',
     subtitle: 'Syzygium aromaticum — The Aromatic Bud',
     region: 'Central Region & Wet Zone',
-    image: '/whole_spices.webp',
+    image: '/origins_cloves.webp',
     facts: [
       'Originally native to the Maluku Islands of Indonesia, introduced to Sri Lanka during British colonial period',
       'Quickly adapted to the island\'s climatic temperament, mainly cultivated in the central region and wet zone',
@@ -98,22 +98,22 @@ Moreover, cloves are highly valued for their medicinal properties, making them a
 
 const regions = [
   {
-    name: 'Western Province',
+    name: 'Southern Province',
     elevation: 'Sea level – 100m',
     products: 'Ceylon Cinnamon',
     description: 'The warm, humid coastal strip from Kalutara to Matara is the heartland of true cinnamon. The rich, red soil and steady rainfall make it the only region in the world where Cinnamomum verum thrives at commercial scale.',
   },
   {
     name: 'Central Highlands',
-    elevation: '900–2,000m',
+    elevation: '400–2,500m',
     products: 'Black Pepper, Cardamom',
     description: 'The misty mountain slopes around Kandy, Matale, and Nuwara Eliya produce Sri Lanka\'s finest pepper and cardamom. Cool nights and warm days concentrate the essential oils that give these spices their exceptional depth.',
   },
   {
-    name: 'Southern Province',
-    elevation: '50–400m',
+    name: 'Sabaragamuwa Province',
+    elevation: '344–2,497m',
     products: 'Cloves, Black Pepper',
-    description: 'The rolling hills of Matale and the southern districts support large clove plantations. The iron-rich red soil and monsoon rains of the south produce cloves with an unusually high eugenol content and a powerful, lasting aroma.',
+    description: 'The rolling hills of Kegalle and Ratnapura districts support large clove plantations. The iron-rich red soil and monsoon rains of the south produce cloves with an unusually high eugenol content and a powerful, lasting aroma.',
   },
 ];
 
@@ -194,16 +194,14 @@ export default function OriginsPage() {
       <section ref={heroRef} className="relative py-8 sm:py-12 lg:py-16">
         <div className="absolute inset-0 vignette pointer-events-none" />
         <div className="relative px-4 sm:px-6 lg:px-[7vw]">
-          <div className="hero-content text-center max-w-3xl mx-auto">
+          <div className="hero-content text-center max-w-5xl mx-auto">
             <span className="font-mono text-[10px] sm:text-label text-gold uppercase tracking-[0.2em] mb-2 block">
               Our Story
             </span>
-            <h1 className="font-display text-[clamp(32px,6vw,56px)] text-ivory mb-3 leading-tight">
-              For two thousand years, one island kept the world's most treasured secret. Silonka was born from it.
+            <h1 className="font-display text-[clamp(32px,6vw,56px)] text-ivory mb-3 leading-tight [text-wrap:balance]">
+              For two thousand years, one island kept the world's most treasured secret.
+              <span className="block mt-2 sm:mt-3">Silonka was born from it.</span>
             </h1>
-            <p className="text-sm sm:text-body text-ivory-muted leading-snug px-4">
-              From Sri Lanka to Your Kitchen
-            </p>
           </div>
         </div>
       </section>

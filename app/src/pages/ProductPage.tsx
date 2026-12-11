@@ -330,9 +330,9 @@ export default function ProductPage() {
 
           {/* Product Info */}
           <div className="product-info flex flex-col">
-            {/* Category Badge */}
-            <span className="inline-flex items-center self-start px-3 py-1 rounded-full bg-gold/10 border border-gold/20 font-mono text-[10px] text-gold uppercase tracking-widest mb-4">
-              {product.category}
+            {/* Brand */}
+            <span className="self-start font-mono text-xs text-gold uppercase tracking-[0.3em] mb-3">
+              Silonka
             </span>
 
             <h1 className="font-display text-[clamp(28px,4vw,48px)] text-ivory leading-tight mb-3">
@@ -356,64 +356,75 @@ export default function ProductPage() {
             </div>
 
             {product.priceIsSample && <p className="text-sm text-gold/80 mb-5">Sample price - final pricing to be confirmed.</p>}
-            {/* Variations */}
-            {product.variations && product.variations.length > 0 && (
+
+            <div className="border-t border-white/10 pt-6 mb-8">
+              {/* Size — weight/size only; the price above updates automatically */}
+              {product.variations && product.variations.length > 0 && (
+                <div className="mb-6" role="radiogroup" aria-labelledby="size-label">
+                  <span id="size-label" className="font-mono text-xs text-ivory-muted uppercase tracking-[0.2em] mb-3 block">Size</span>
+                  <div className="flex flex-wrap gap-3">
+                    {product.variations.map((v) => (
+                      <button
+                        key={v._id}
+                        type="button"
+                        role="radio"
+                        aria-checked={selectedVariation === v._id}
+                        onClick={() => { setSelectedVariation(v._id); setSelectedImage(0); }}
+                        disabled={!v.inStock}
+                        className={`min-w-[4.5rem] px-4 py-2.5 rounded-md text-sm transition-colors duration-200 ${
+                          selectedVariation === v._id
+                            ? 'border border-gold text-ivory bg-gold/5'
+                            : v.inStock
+                              ? 'border border-white/15 text-ivory-muted hover:border-gold/50 hover:text-ivory'
+                              : 'border border-white/5 text-ivory-muted/30 cursor-not-allowed line-through'
+                        }`}
+                      >
+                        {v.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Quantity */}
               <div className="mb-6">
-                <label className="font-mono text-xs text-ivory-muted uppercase tracking-widest mb-3 block">Select option</label>
-                <div className="flex flex-wrap gap-2">
-                  {product.variations.map((v) => (
-                    <button
-                      key={v._id}
-                      onClick={() => { setSelectedVariation(v._id); setSelectedImage(0); }}
-                      disabled={!v.inStock}
-                      className={`px-5 py-2.5 rounded-xl font-mono text-xs uppercase tracking-wider transition-all duration-300 ${
-                        selectedVariation === v._id
-                          ? 'bg-gold text-charcoal shadow-lg shadow-gold/25'
-                          : v.inStock
-                            ? 'bg-charcoal-card text-ivory-muted border border-white/10 hover:border-gold/50'
-                            : 'bg-charcoal-card text-ivory-muted/30 border border-white/5 cursor-not-allowed line-through'
-                      }`}
-                    >
-                      {v.label} — {format(v.price)}
-                    </button>
-                  ))}
+                <span id="quantity-label" className="font-mono text-xs text-ivory-muted uppercase tracking-[0.2em] mb-3 block">Quantity</span>
+                <div className="inline-flex items-center border border-white/15 rounded-md" role="group" aria-labelledby="quantity-label">
+                  <button
+                    type="button"
+                    aria-label="Decrease product quantity"
+                    disabled={quantity <= 1}
+                    onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                    className="w-11 h-11 flex items-center justify-center text-ivory-muted hover:text-gold transition-colors disabled:opacity-40"
+                  >
+                    <Minus className="w-4 h-4" />
+                  </button>
+                  <span className="w-10 text-center text-sm text-ivory" aria-live="polite">{quantity}</span>
+                  <button
+                    type="button"
+                    aria-label="Increase product quantity"
+                    disabled={quantity >= 99}
+                    onClick={() => setQuantity(Math.min(99, quantity + 1))}
+                    className="w-11 h-11 flex items-center justify-center text-ivory-muted hover:text-gold transition-colors disabled:opacity-40"
+                  >
+                    <Plus className="w-4 h-4" />
+                  </button>
                 </div>
               </div>
-            )}
 
-            {/* Quantity & Add to Cart */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-8">
-              <div className="flex items-center border border-white/10 rounded-xl overflow-hidden">
-                <button
-                  aria-label="Decrease product quantity"
-                  disabled={quantity <= 1}
-                  onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  className="p-3 text-ivory-muted hover:text-gold hover:bg-white/5 transition-colors"
-                >
-                  <Minus className="w-4 h-4" />
-                </button>
-                <span className="px-5 py-3 font-mono text-sm text-ivory min-w-[3rem] text-center">{quantity}</span>
-                <button
-                  aria-label="Increase product quantity"
-                  disabled={quantity >= 99}
-                  onClick={() => setQuantity(Math.min(99, quantity + 1))}
-                  className="p-3 text-ivory-muted hover:text-gold hover:bg-white/5 transition-colors"
-                >
-                  <Plus className="w-4 h-4" />
-                </button>
-              </div>
-
+              {/* Add to Cart — shows the total for the chosen size and quantity */}
               <button
+                type="button"
                 onClick={handleAddToCart}
                 disabled={!isInStock}
-                className={`flex-1 flex items-center justify-center gap-3 px-8 py-4 rounded-xl font-mono text-xs uppercase tracking-widest transition-all duration-300 ${
+                className={`w-full flex items-center justify-center gap-3 px-8 py-4 rounded-md border font-mono text-xs uppercase tracking-[0.2em] transition-all duration-300 ${
                   isInStock
-                    ? 'bg-gold text-charcoal hover:bg-gold-light hover:shadow-lg hover:shadow-gold/30 hover:-translate-y-0.5'
-                    : 'bg-white/5 text-ivory-muted/40 cursor-not-allowed'
+                    ? 'border-gold/70 text-ivory hover:bg-gold hover:text-charcoal hover:border-gold'
+                    : 'border-white/10 text-ivory-muted/40 cursor-not-allowed'
                 }`}
               >
-                <ShoppingBag className="w-5 h-5" />
-                {isInStock ? 'Add to Cart' : 'Out of Stock'}
+                <ShoppingBag className="w-4 h-4" />
+                {isInStock ? <>Add to Cart <span aria-hidden="true">•</span> {format(activePrice * quantity)}</> : 'Out of Stock'}
               </button>
             </div>
 

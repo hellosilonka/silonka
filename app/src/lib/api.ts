@@ -10,7 +10,7 @@ const api = axios.create({
 export function errorMessage(error: unknown, fallback = 'Something went wrong. Please try again.'): string {
     return axios.isAxiosError(error) ? error.response?.data?.message || fallback : fallback;
 }
-export interface ShippingAddress { address: string; city: string; postalCode: string; country: string; countryCode: string; fullName: string; phone: string; email: string }
+export interface ShippingAddress { address: string; address2: string; city: string; state: string; postalCode: string; country: string; countryCode: string; fullName: string; phone: string; email: string }
 export interface CheckoutItem { product: string; qty: number; variationId?: string }
 export interface CheckoutQuote { quoteToken: string; currency: 'USD'; itemsPrice: number; shippingPrice: number; taxPrice: number; totalPrice: number; expiresAt: number; deliveryTime: string | null; orderItems?: (CheckoutItem & { name: string; price: number; image: string; variant?: string })[] }
 export interface CustomerOrder { _id: string; isPaid: boolean; paymentStatus: 'pending' | 'paid' | 'failed' | 'cancelled' | 'chargedback'; totalPrice: number; currency: string; orderItems: CheckoutItem[]; paymentExpiresAt?: string }

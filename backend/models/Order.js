@@ -24,8 +24,10 @@ const orderSchema = new mongoose.Schema({
     }],
     shippingAddress: {
         address: { type: String, required: true },
+        address2: { type: String },
         city: { type: String, required: true },
-        postalCode: { type: String, required: true },
+        state: { type: String },
+        postalCode: { type: String, default: '' },
         country: { type: String, required: true },
         countryCode: { type: String },
         fullName: { type: String },

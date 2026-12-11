@@ -115,20 +115,19 @@ export default function ShopPage() {
         ])}
       />
       {/* Hero Section */}
-      <section ref={heroRef} className="relative py-16 sm:py-24 lg:py-32">
+      <section ref={heroRef} className="relative py-8 sm:py-12 lg:py-16">
         <div className="absolute inset-0 vignette pointer-events-none" />
 
         <div className="relative px-4 sm:px-6 lg:px-[7vw]">
           <div className="hero-content text-center max-w-3xl mx-auto">
-            <span className="font-mono text-[10px] sm:text-label text-gold uppercase tracking-[0.15em] sm:tracking-[0.2em] mb-3 sm:mb-4 block">
+            <span className="font-mono text-[10px] sm:text-label text-gold uppercase tracking-[0.15em] sm:tracking-[0.2em] mb-2 block">
               Our Collection
             </span>
-            <h1 className="font-display text-[clamp(32px,6vw,56px)] text-ivory mb-4 sm:mb-6 leading-tight">
-              Shop the Silonka Collection
+            <h1 className="font-display text-[clamp(32px,6vw,56px)] text-ivory mb-3 leading-tight">
+              The Silonka Collection
             </h1>
-            <p className="text-sm sm:text-body text-ivory-muted leading-relaxed px-4">
-              Ceylon cinnamon, essential oils, candles and natural wood pet products.
-              Explore the collection from Sri Lanka.
+            <p className="text-sm sm:text-body text-ivory-muted leading-snug px-4">
+              Crafted from the magical harvest that enchanted the world
             </p>
           </div>
         </div>
@@ -362,7 +361,6 @@ function ShopProductCard({ product, index }: { product: Product; index: number }
           <Link to={`/product/${product._id}`} className="font-display text-base sm:text-lg text-ivory group-hover:text-gold transition-colors line-clamp-2 min-h-[3rem]">
             {product.name}
           </Link>
-          <span className="font-mono text-[10px] sm:text-xs text-ivory-muted break-words">{product.weight}</span>
         </div>
         <p className="text-ivory-muted text-xs sm:text-sm mb-3 sm:mb-4 line-clamp-2">{product.description}</p>
 
