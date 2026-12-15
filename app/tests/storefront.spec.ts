@@ -60,6 +60,9 @@ test('checkout quotes the complete address and redirects with the server payment
   let submitted = '';
   await page.route('https://sandbox.payhere.lk/pay/checkout', async route => { submitted = route.request().postData() || ''; await route.fulfill({ contentType: 'text/html', body: '<h1>Test payment provider</h1>' }); });
   await page.goto('/checkout'); await address(page);
+  const summary = page.getByRole('complementary');
+  await expect(summary.getByText('$12.00')).toBeVisible();
+  await expect(summary.getByText('$22.25')).toBeVisible();
   await page.getByRole('button', { name: 'Review order', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Review your order' })).toBeVisible();
   await page.getByRole('button', { name: /Pay \$22\.25 with PayHere/ }).click();
