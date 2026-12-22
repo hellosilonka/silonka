@@ -20,6 +20,7 @@ const HomePage = lazy(() => import('@/pages/HomePage'));
 const ShopPage = lazy(() => import('@/pages/ShopPage'));
 const OriginsPage = lazy(() => import('@/pages/OriginsPage'));
 const CraftPage = lazy(() => import('@/pages/CraftPage'));
+const CertificationsPage = lazy(() => import('@/pages/CertificationsPage'));
 const ContactPage = lazy(() => import('@/pages/ContactPage'));
 const CheckoutPage = lazy(() => import('@/pages/CheckoutPage'));
 const LoginPage = lazy(() => import('@/pages/LoginPage'));
@@ -159,6 +160,7 @@ function AppContent() {
         <Route path="/shop" element={<ShopPage />} />
         <Route path="/origins" element={<OriginsPage />} />
         <Route path="/craft" element={<CraftPage />} />
+        <Route path="/certifications" element={<CertificationsPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/checkout" element={<CheckoutPage />} />
         <Route path="/checkout/result" element={<PaymentResultPage />} />

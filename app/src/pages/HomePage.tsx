@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight, Star, Leaf, Truck } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Star } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
+import { CertificationBadge } from '@/components/certifications';
+import { growerStandards, labTests, type Certification } from '@/lib/certifications';
 import { useCurrency } from '@/context/CurrencyContext';
 import { getProducts, parseWeightKg } from '@/lib/api';
 import SEOHead, { ORGANIZATION_SCHEMA, WEBSITE_SCHEMA } from '@/components/SEOHead';
@@ -346,22 +349,45 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Quality Promise Section */}
-      <section className="relative py-12 sm:py-16 lg:py-24 bg-charcoal">
+      {/* Certifications Section */}
+      <section id="certifications" className="relative py-16 sm:py-24 lg:py-32 bg-charcoal border-t border-white/5">
         <div className="absolute inset-0 vignette pointer-events-none" />
 
         <div className="relative px-4 sm:px-6 lg:px-[7vw]">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
-            {qualityFeatures.map((feature, index) => (
-              <div
-                key={index}
-                className="text-center p-6 sm:p-8 rounded-card border border-white/5 hover:border-gold/30 transition-colors duration-300 group"
-              >
-                <feature.icon className="w-8 h-8 sm:w-10 sm:h-10 text-gold mx-auto mb-4 sm:mb-6 group-hover:scale-110 transition-transform" />
-                <h3 className="font-display text-lg sm:text-xl text-ivory mb-2 sm:mb-3">{feature.title}</h3>
-                <p className="text-ivory-muted text-xs sm:text-sm leading-relaxed">{feature.description}</p>
-              </div>
+          <div className="text-center mb-10 sm:mb-14 flex flex-col items-center gap-3 sm:gap-4">
+            <span className="font-mono text-[10px] sm:text-label text-gold uppercase tracking-[0.15em] sm:tracking-[0.2em] block">
+              Certifications
+            </span>
+            <h2 className="font-display text-[clamp(28px,4vw,40px)] text-ivory leading-tight">
+              The Proof Behind the Purity
+            </h2>
+            <p className="text-sm sm:text-body text-ivory-muted max-w-xl px-4">
+              Every Ceylon quill carries a legend. Every certificate tells it true.
+            </p>
+          </div>
+
+          <CertGroupHeading>Silonka Growers' Standards</CertGroupHeading>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 mb-12 sm:mb-14">
+            {growerStandards.map((cert) => (
+              <CertCard key={cert.id} cert={cert} />
             ))}
+          </div>
+
+          <CertGroupHeading>Tested by Silonka</CertGroupHeading>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+            {labTests.map((cert) => (
+              <CertCard key={cert.id} cert={cert} />
+            ))}
+          </div>
+
+          <div className="text-center mt-10 sm:mt-12">
+            <Link
+              to="/certifications"
+              className="inline-flex items-center gap-2 sm:gap-3 min-h-[44px] text-gold hover:text-gold-light transition-colors font-mono text-label uppercase tracking-widest group text-xs sm:text-sm"
+            >
+              View All Certificates &amp; Reports
+              <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 group-hover:translate-x-2 transition-transform" />
+            </Link>
           </div>
         </div>
       </section>
@@ -387,24 +413,31 @@ export default function HomePage() {
   );
 }
 
-// Quality Features Data
-const qualityFeatures = [
-  {
-    icon: Leaf,
-    title: 'Single Origin',
-    description: 'Every spice comes from a specific region in Ceylon, traceable to the farm.',
-  },
-  {
-    icon: Star,
-    title: 'Small Batch',
-    description: 'We process in limited quantities to ensure peak freshness and quality.',
-  },
-  {
-    icon: Truck,
-    title: 'Sustainable',
-    description: 'Fair prices for farmers. Eco-friendly packaging. Zero waste goals.',
-  },
-];
+function CertGroupHeading({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex items-center justify-center gap-3 sm:gap-4 mb-5 sm:mb-6">
+      <span aria-hidden="true" className="w-8 sm:w-10 h-px bg-gold/40" />
+      <h3 className="font-mono text-xs sm:text-base uppercase tracking-[0.15em] text-ivory-muted text-center">{children}</h3>
+      <span aria-hidden="true" className="w-8 sm:w-10 h-px bg-gold/40" />
+    </div>
+  );
+}
+
+function CertCard({ cert }: { cert: Certification }) {
+  return (
+    <div className="text-center p-6 sm:p-8 rounded-card border border-white/5 hover:border-gold/30 transition-colors duration-300 flex flex-col items-center gap-3">
+      <div className="mb-2 flex items-center justify-center h-[52px]">
+        <CertificationBadge badge={cert.badge} size={cert.badge === 'usda' || cert.badge === 'haccp' || cert.badge === 'gmp' ? 44 : 52} />
+      </div>
+      <h4 className="font-display text-lg sm:text-xl text-ivory">{cert.title}</h4>
+      <p className="font-mono text-xs sm:text-sm leading-relaxed text-ivory-muted">
+        {cert.standard}
+        <br />
+        {cert.detail}
+      </p>
+    </div>
+  );
+}
 
 // Customer comments (supplied by Silonka)
 const testimonials = [

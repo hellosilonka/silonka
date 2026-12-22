@@ -8,11 +8,12 @@ import {
     deleteBulkOrdersBulk
 } from '../controllers/bulkOrderController.js';
 import { protect, admin } from '../middleware/authMiddleware.js';
+import { verifyTurnstile } from '../middleware/turnstile.js';
 
 const router = express.Router();
 
 router.route('/')
-    .post(asyncHandler(createBulkOrder))
+    .post(verifyTurnstile('bulk-order'), asyncHandler(createBulkOrder))
     .get(protect, admin, asyncHandler(getBulkOrders))
     .delete(protect, admin, asyncHandler(deleteBulkOrdersBulk));
 router.route('/:id')

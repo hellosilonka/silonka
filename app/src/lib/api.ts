@@ -18,7 +18,7 @@ export const getCheckoutQuote = async (orderItems: CheckoutItem[], shippingAddre
 export const getOrder = async (id: string) => (await api.get<CustomerOrder>(`/orders/${id}`)).data;
 export const getPaymentConfig = async () => (await api.get<{ available: boolean; mode?: string; currency: string }>('/payment/config')).data;
 export const createPayHerePayment = async (orderId: string) => (await api.post<{ action: string; fields: Record<string, string> }>('/payment/payhere/create', { orderId })).data;
-export const sendContactMessage = async (form: { name: string; email: string; subject: string; message: string }) => (await api.post('/contact', form)).data;
+export const sendContactMessage = async (form: { name: string; email: string; subject: string; message: string; turnstileToken?: string }) => (await api.post('/contact', form)).data;
 
 /**
  * Parse a product weight string (e.g. "100g", "250 g", "1.2kg", "1kg") into kg.
@@ -164,7 +164,7 @@ export const deleteCategory = async (id: string) => {
 };
 
 // ─── Bulk Orders ─────────────────────────
-export const createBulkOrder = async (bulkOrderData: { companyName: string; contactName: string; email: string; phone: string; notes: string; products: { productName: string; quantity: number }[] }) => {
+export const createBulkOrder = async (bulkOrderData: { companyName: string; contactName: string; email: string; phone: string; notes: string; products: { productName: string; quantity: number }[]; turnstileToken?: string }) => {
     const { data } = await api.post('/bulk-orders', bulkOrderData);
     return data;
 };

@@ -28,10 +28,10 @@ export function createApp() {
     app.use(helmet({
         crossOriginOpenerPolicy: { policy: 'same-origin-allow-popups' },
         contentSecurityPolicy: { directives: {
-            defaultSrc: ["'self'"], scriptSrc: ["'self'", 'https://accounts.google.com', 'https://www.gstatic.com'],
+            defaultSrc: ["'self'"], scriptSrc: ["'self'", 'https://accounts.google.com', 'https://www.gstatic.com', 'https://challenges.cloudflare.com'],
             styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com', 'https://accounts.google.com'],
             fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'], imgSrc: ["'self'", 'https:', 'data:', 'blob:'],
-            connectSrc: ["'self'", 'https://accounts.google.com'], frameSrc: ['https://accounts.google.com'],
+            connectSrc: ["'self'", 'https://accounts.google.com'], frameSrc: ['https://accounts.google.com', 'https://challenges.cloudflare.com'],
             formAction: ["'self'", 'https://sandbox.payhere.lk', 'https://www.payhere.lk'],
             objectSrc: ["'none'"], frameAncestors: ["'none'"], baseUri: ["'self'"],
             upgradeInsecureRequests: process.env.NODE_ENV === 'production' ? [] : null,

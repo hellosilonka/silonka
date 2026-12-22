@@ -3,8 +3,10 @@ import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Mail, Phone, MapPin, Send, Instagram, Facebook, Check } from 'lucide-react';
+import { Mail, MapPin, Send, Instagram, Facebook, Check } from 'lucide-react';
 import SEOHead, { faqSchema, breadcrumbSchema } from '@/components/SEOHead';
+import Turnstile, { type TurnstileHandle } from '@/components/Turnstile';
+import { TURNSTILE_SITE_KEY } from '@/lib/turnstile';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -20,6 +22,9 @@ export default function ContactPage() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const turnstileRef = useRef<TurnstileHandle>(null);
+  const needsCheck = Boolean(TURNSTILE_SITE_KEY) && !turnstileToken;
 
   useEffect(() => {
     const hero = heroRef.current;
@@ -54,10 +59,11 @@ export default function ContactPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (sending) return;
+    if (needsCheck) { setSubmitError('Please complete the security check below.'); return; }
     setSending(true); setSubmitError('');
-    try { await sendContactMessage(formData); setIsSubmitted(true); setFormData({ name: '', email: '', subject: '', message: '' }); }
+    try { await sendContactMessage({ ...formData, turnstileToken }); setIsSubmitted(true); setFormData({ name: '', email: '', subject: '', message: '' }); }
     catch (error) { setSubmitError(errorMessage(error, 'Message could not be sent. Please email hello@silonka.co.')); }
-    finally { setSending(false); }
+    finally { setSending(false); turnstileRef.current?.reset(); }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -128,7 +134,6 @@ export default function ContactPage() {
               <div className="space-y-4 sm:space-y-6">
                 {[
                   { icon: Mail, label: 'Email', value: 'hello@silonka.co' },
-                  { icon: Phone, label: 'Phone', value: '+94 76 695 1393' },
                   { icon: MapPin, label: 'Office', value: '193/4 Main Street, Mattegoda, Sri Lanka' },
                 ].map((item, index) => (
                   <div key={index} className="flex items-start gap-3 sm:gap-4">
@@ -213,7 +218,7 @@ export default function ContactPage() {
                           onChange={handleChange}
                           required
                           className="w-full px-4 sm:px-5 py-3 sm:py-4 rounded-lg bg-charcoal border border-white/10 text-ivory placeholder:text-ivory-muted/50 focus:outline-none focus:border-gold/50 transition-colors text-sm"
-                          placeholder="John Doe"
+                          placeholder="Enter your name"
                         />
                       </div>
                       <div>
@@ -227,7 +232,7 @@ export default function ContactPage() {
                           onChange={handleChange}
                           required
                           className="w-full px-4 sm:px-5 py-3 sm:py-4 rounded-lg bg-charcoal border border-white/10 text-ivory placeholder:text-ivory-muted/50 focus:outline-none focus:border-gold/50 transition-colors text-sm"
-                          placeholder="john@example.com"
+                          placeholder="Enter your email address"
                         />
                       </div>
                     </div>
@@ -267,8 +272,10 @@ export default function ContactPage() {
                       />
                     </div>
 
+                    <Turnstile ref={turnstileRef} action="contact" onToken={setTurnstileToken} className="mb-6 sm:mb-8" />
+
                     <button
-                      type="submit" disabled={sending}
+                      type="submit" disabled={sending || needsCheck}
                       className="btn-gold w-full flex items-center justify-center gap-2 sm:gap-3 text-sm"
                     >
                       {sending ? 'Sending…' : 'Send Message'}
