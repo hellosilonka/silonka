@@ -96,6 +96,14 @@
     <priority>0.7</priority>
   </url>
 
+  <!-- Certifications -->
+  <url>
+    <loc>https://www.silonka.co/certifications</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
   <!-- Contact -->
   <url>
     <loc>https://www.silonka.co/contact</loc>

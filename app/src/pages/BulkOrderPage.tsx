@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom';
 import { createBulkOrder } from '@/lib/api';
 import { Plus, Trash2, ChevronLeft, CheckCircle, Send, Package, Users, Mail, Phone, Building, FileText } from 'lucide-react';
 import SEOHead, { breadcrumbSchema } from '@/components/SEOHead';
+import Turnstile, { type TurnstileHandle } from '@/components/Turnstile';
+import { TURNSTILE_SITE_KEY } from '@/lib/turnstile';
 
 interface ProductRow {
     productName: string;
@@ -24,6 +26,9 @@ export default function BulkOrderPage() {
     const [submitted, setSubmitted] = useState(false);
     const [orderId, setOrderId] = useState('');
     const [error, setError] = useState('');
+    const [turnstileToken, setTurnstileToken] = useState('');
+    const turnstileRef = useRef<TurnstileHandle>(null);
+    const needsCheck = Boolean(TURNSTILE_SITE_KEY) && !turnstileToken;
 
     const addRow = () => setProducts(previous => previous.length < 50 ? [...previous, { productName: '', quantity: '' }] : previous);
     const removeRow = (i: number) => setProducts(products.filter((_, idx) => idx !== i));
@@ -46,11 +51,16 @@ export default function BulkOrderPage() {
             setError('Please add at least one product with a quantity.');
             return;
         }
+        if (needsCheck) {
+            setError('Please complete the security check above the submit button.');
+            return;
+        }
         submitLock.current = true; setSubmitting(true);
         try {
             const res = await createBulkOrder({
                 ...form,
                 products: validProducts.map(p => ({ productName: p.productName.trim(), quantity: Number(p.quantity) })),
+                turnstileToken,
             });
             setOrderId(res.orderId || '');
             setSubmitted(true);
@@ -58,6 +68,7 @@ export default function BulkOrderPage() {
             setError(errorMessage(err, 'Something went wrong. Please try again.'));
         } finally {
             submitLock.current = false; setSubmitting(false);
+            turnstileRef.current?.reset();
         }
     };
 
@@ -115,7 +126,7 @@ export default function BulkOrderPage() {
                             <Package className="w-6 h-6 text-gold" />
                         </div>
                         <div>
-                            <p className="font-mono text-xs uppercase tracking-widest text-ivory-muted mb-1">Silonka Tea</p>
+                            <p className="font-mono text-xs uppercase tracking-widest text-ivory-muted mb-1">Silonka</p>
                             <h1 className="font-display text-3xl text-ivory">Bulk Order Inquiry</h1>
                         </div>
                     </div>
@@ -132,7 +143,7 @@ export default function BulkOrderPage() {
                         </h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {[
-                                { label: 'Company Name', key: 'companyName', icon: <Building className="w-4 h-4" />, placeholder: 'Acme Tea Co.', required: true },
+                                { label: 'Company Name', key: 'companyName', icon: <Building className="w-4 h-4" />, placeholder: 'Acme Spice Co.', required: true },
                                 { label: 'Contact Person', key: 'contactName', icon: <Users className="w-4 h-4" />, placeholder: 'John Smith', required: true },
                                 { label: 'Email Address', key: 'email', icon: <Mail className="w-4 h-4" />, placeholder: 'john@company.com', type: 'email', required: true },
                                 { label: 'Phone Number', key: 'phone', icon: <Phone className="w-4 h-4" />, placeholder: '+1 (555) 000-0000', required: true },
@@ -232,10 +243,12 @@ export default function BulkOrderPage() {
                         </div>
                     )}
 
+                    <Turnstile ref={turnstileRef} action="bulk-order" onToken={setTurnstileToken} />
+
                     {/* Submit */}
                     <button
                         type="submit"
-                        disabled={submitting}
+                        disabled={submitting || needsCheck}
                         className="w-full py-4 bg-gold text-charcoal rounded-xl font-mono text-sm uppercase tracking-widest hover:bg-gold/90 transition-colors disabled:opacity-60 flex items-center justify-center gap-3"
                     >
                         {submitting ? (

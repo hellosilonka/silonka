@@ -23,7 +23,7 @@ export default function AdminCategories({ categories, formOpen, onOpenForm, onCl
     {formOpen && <form className="admin-panel adm-inline-form" onSubmit={submit}>
       <header className="admin-panel-header"><h2>New category</h2></header>
       <div className="adm-form-grid">
-        <div className="admin-field"><label htmlFor="category-name">Name</label><input id="category-name" className="admin-input" required autoFocus maxLength={100} placeholder="e.g. Ceylon Tea" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} /></div>
+        <div className="admin-field"><label htmlFor="category-name">Name</label><input id="category-name" className="admin-input" required autoFocus maxLength={100} placeholder="e.g. Ceylon Cinnamon" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} /></div>
         <div className="admin-field"><label htmlFor="category-description">Description <span className="admin-muted">Optional</span></label><input id="category-description" className="admin-input" maxLength={300} value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} /></div>
       </div>
       <footer className="adm-form-footer"><button type="button" className="admin-button secondary" disabled={busy} onClick={onCloseForm}>Cancel</button><button type="submit" className="admin-button primary" disabled={busy || !form.name.trim()}>{busy && <Loader2 size={15} className="animate-spin" />}Create category</button></footer>

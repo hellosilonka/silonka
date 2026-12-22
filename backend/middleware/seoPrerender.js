@@ -291,7 +291,7 @@ async function getMetaForPath(urlPath) {
             title: 'Contact Silonka — Buy Ceylon Cinnamon Wholesale & Retail | Ships Worldwide',
             description: 'Have questions about Ceylon Cinnamon, worldwide shipping, or wholesale orders? Get in touch with Silonka — Sri Lanka\'s premium Ceylon Cinnamon supplier. We respond within 24 hours.',
             h1: 'Contact Silonka',
-            bodyText: 'Have questions about Ceylon Cinnamon, worldwide shipping, or wholesale orders? Get in touch with Silonka — Sri Lanka\'s premium Ceylon Cinnamon supplier. We respond within 24 hours. Email: hello@silonka.co. Phone: +94 76 695 1393. Office: 193/4 Main Street, Mattegoda, Sri Lanka.',
+            bodyText: 'Have questions about Ceylon Cinnamon, worldwide shipping, or wholesale orders? Get in touch with Silonka — Sri Lanka\'s premium Ceylon Cinnamon supplier. We respond within 24 hours. Email: hello@silonka.co. Office: 193/4 Main Street, Mattegoda, Sri Lanka.',
         },
         '/bulk-order': {
             title: 'Wholesale & Bulk Spice Orders — Silonka',

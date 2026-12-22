@@ -31,6 +31,10 @@ services:
         sync: false
       - key: VITE_GOOGLE_CLIENT_ID
         sync: false
+      - key: TURNSTILE_SECRET_KEY
+        sync: false
+      - key: VITE_TURNSTILE_SITE_KEY
+        sync: false
       - key: PAYHERE_MERCHANT_ID
         sync: false
       - key: PAYHERE_MERCHANT_SECRET
